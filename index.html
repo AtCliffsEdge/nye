@@ -725,7 +725,7 @@
       position: sticky;
       top: 10px;
       z-index: 30;
-      margin: 12px auto 28px;
+      margin: 8px auto 22px;
     }
 
     .config-dock {
@@ -735,6 +735,77 @@
       background: rgba(18, 26, 42, 0.97);
       box-shadow: 0 18px 44px rgba(4, 7, 14, 0.68);
       padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mobile-controls-bar {
+      display: none;
+    }
+
+    .mobile-summary-pill {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      color: var(--ink-muted);
+      background: #0B101B;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-sm);
+      padding: 6px 10px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+
+    .mobile-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.16s ease, background 0.16s ease, color 0.16s ease;
+    }
+
+    .mobile-action-btn.active,
+    .mobile-action-btn[aria-expanded="true"] {
+      border-color: var(--gold);
+      background: var(--gold);
+      color: #0B101B;
+    }
+
+    .filter-count-dot {
+      display: inline-grid;
+      place-items: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--gold);
+      color: #0B101B;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .mobile-action-btn[aria-expanded="true"] .filter-count-dot {
+      background: #0B101B;
+      color: var(--gold-bright);
+    }
+
+    .dock-panel {
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1112,141 +1183,67 @@
     }
 
     .card-body {
-      padding: 14px 16px 16px;
+      padding: 12px 14px 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       flex: 1;
     }
 
-    .card-special-banner {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: var(--radius-sm);
-      background: rgba(228, 180, 94, 0.12);
-      border: 1px solid rgba(228, 180, 94, 0.35);
-      color: var(--gold-bright);
-      font-size: 12px;
-      font-weight: 600;
-    }
-
-    .flight-chips-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .flight-chip-row {
+    .card-meta-line {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 7px 10px;
-      border-radius: var(--radius-sm);
-      background: #0E1524;
-      border: 1px solid var(--border-soft);
-      font-size: 12px;
-    }
-
-    .flight-chip-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .flight-time {
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-weight: 600;
-      color: var(--ink);
       font-size: 12.5px;
-    }
-
-    .flight-code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--gold-bright);
-      background: rgba(228, 180, 94, 0.12);
-      padding: 2px 6px;
-      border-radius: 6px;
-    }
-
-    .airline-name {
       color: var(--ink-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      font-size: 12px;
-    }
-
-    .bag-badge-inline {
-      font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 12px;
-      color: var(--ink-soft);
-      white-space: nowrap;
     }
 
-    .other-periods-note {
+    .card-rail-tag {
+      font-family: var(--font-mono);
       font-size: 12px;
-      color: var(--ink-soft);
-      display: flex;
-      align-items: center;
-      gap: 6px;
+      color: #8EF0D6;
+      white-space: nowrap;
     }
 
     .card-footer {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px dashed var(--border);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: 10px;
-    }
-
-    .price-label {
-      font-size: 12px;
-      color: var(--ink-soft);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      font-family: var(--font-mono);
     }
 
     .price-value {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 1.3rem;
+      font-size: 1.25rem;
       font-weight: 600;
       color: var(--gold-bright);
       line-height: 1.15;
-    }
-
-    .price-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    .plan-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 13px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--gold);
-      background: rgba(228, 180, 94, 0.12);
-      color: var(--gold-bright);
-      font-size: 12px;
-      font-weight: 600;
-      transition: all 0.18s ease;
     }
 
-    .dest-card:hover .plan-cta {
-      background: var(--gold);
-      color: #0B101B;
+    .card-arrow {
+      font-size: 14px;
+      color: var(--ink-muted);
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .dest-card:hover .card-arrow {
+      transform: translateX(3px);
+      color: var(--gold-bright);
+    }
+
+    .price-sub {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--ink-soft);
     }
 
     /* Slide-over Trip Builder Drawer */
@@ -1429,6 +1426,27 @@
     .bag-option-card.selected {
       border-color: var(--gold);
       background: var(--surface-elevated);
+    }
+
+    .flight-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold-bright);
+      background: rgba(228, 180, 94, 0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .option-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .option-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
     .option-grid-4 {
@@ -1621,11 +1639,32 @@
 
     /* Responsive */
     @media (max-width: 1080px) {
+      .hero {
+        padding: 18px 0 12px;
+      }
       .hero-grid {
         grid-template-columns: 1fr;
+        gap: 14px;
       }
-      .sky-switcher {
-        grid-template-columns: repeat(2, 1fr);
+      .hero-title {
+        font-size: clamp(1.85rem, 5.2vw, 2.8rem);
+        margin-bottom: 4px;
+      }
+      .map-card {
+        display: none;
+      }
+      .map-card.mobile-open {
+        display: block;
+      }
+      .mobile-controls-bar {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+      }
+      .mobile-summary-pill,
+      #toggle-filters-btn {
+        display: none;
       }
     }
 
@@ -1675,22 +1714,13 @@
       scroll-margin-top: 90px;
     }
 
-    .stepper button:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
     @media (pointer: coarse) {
-      .seg-btn, .curated-chip, .map-pill, .reset-btn, .btn-shortlist, .input-field, .select-field, .ext-link-btn {
+      .seg-btn, .map-pill, .reset-btn, .btn-shortlist, .mobile-action-btn, .input-field, .select-field, .ext-link-btn {
         min-height: 44px;
       }
       .save-star-btn, .drawer-close {
         width: 44px;
         height: 44px;
-      }
-      .stepper button {
-        min-width: 44px;
-        min-height: 44px;
       }
     }
 
@@ -1700,6 +1730,27 @@
       }
       .config-dock-wrap {
         position: static;
+        margin: 6px auto 16px;
+      }
+      .mobile-controls-bar {
+        justify-content: space-between;
+      }
+      .mobile-summary-pill {
+        display: inline-flex;
+        flex: 1 1 auto;
+      }
+      #toggle-filters-btn {
+        display: inline-flex;
+      }
+      .dock-panel {
+        display: none;
+      }
+      .dock-panel.open {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px dashed var(--border-soft);
       }
       .option-group {
         width: 100%;
@@ -1720,18 +1771,14 @@
         min-width: 0;
         width: 100%;
       }
-      .seg-btn, .curated-chip, .map-pill, .reset-btn, .btn-shortlist, .input-field, .select-field, .ext-link-btn {
+      .seg-btn, .map-pill, .reset-btn, .btn-shortlist, .mobile-action-btn, .input-field, .select-field, .ext-link-btn {
         min-height: 44px;
       }
       .save-star-btn, .drawer-close {
         width: 44px;
         height: 44px;
       }
-      .stepper button {
-        min-width: 36px;
-        min-height: 36px;
-      }
-      .bag-cards-grid, .option-grid-4, .booking-links {
+      .bag-cards-grid, .option-grid-2, .option-grid-3, .booking-links {
         grid-template-columns: 1fr;
       }
       .cards-grid {
@@ -1765,16 +1812,11 @@
           </div>
           <div>
             <div class="brand-title">Malta Direct · MLA</div>
-            <div class="brand-sub">New Year's Eve Departure Atlas · Thu 31 Dec 2026</div>
+            <div class="brand-sub">31 Dec 2026 · Nonstop + 1h Rail</div>
           </div>
         </a>
 
         <div class="topbar-meta">
-          <div class="pill-stat" title="Verified scheduled direct departures from Luqa (MLA) on 31 Dec 2026">
-            <span class="dot"></span>
-            <span>89 Flights · 60 Airports + 30 Rail Cities (≤1h)</span>
-          </div>
-          <div class="pill-stat" id="nye-countdown">Countdown loading…</div>
           <button class="btn-shortlist" id="open-shortlist-btn" type="button" aria-haspopup="dialog" aria-controls="shortlist-modal">
             <span>★ Shortlist</span>
             <span class="shortlist-badge" id="shortlist-count">0</span>
@@ -1804,51 +1846,16 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-line"></span>
-            <span>31 December 2026 · Direct Flights + 1h Rail</span>
+            <span>31 Dec 2026 · Malta</span>
           </div>
           <h1 class="hero-title">
             One Flight from Malta.<br />
             <em>Ninety Ways</em> to Ring in 2027.
           </h1>
-          <p class="hero-sub">
-            Every direct departure leaving Malta International Airport (MLA) on New Year's Eve — plus 30 nearby cities within an hour by train. Compare 10kg cabin &amp; checked luggage rules, 3-night NYE stays, hotels, and car rentals in real time.
-          </p>
-
-          <!-- Interactive Time-of-Day Sky Switcher -->
-          <div class="sky-switcher" role="tablist" aria-label="Departure time of day">
-            <button class="sky-btn active" data-period="all" type="button" role="tab" aria-selected="true">
-              <span class="sky-btn-label">✦ All Day</span>
-              <span class="sky-btn-meta">89 flights · 90 places</span>
-            </button>
-            <button class="sky-btn" data-period="morning" type="button" role="tab" aria-selected="false">
-              <span class="sky-btn-label">☀ Morning</span>
-              <span class="sky-btn-meta">06:00–11:59 · 40</span>
-            </button>
-            <button class="sky-btn" data-period="afternoon" type="button" role="tab" aria-selected="false">
-              <span class="sky-btn-label">◐ Afternoon</span>
-              <span class="sky-btn-meta">12:00–17:59 · 33</span>
-            </button>
-            <button class="sky-btn" data-period="evening" type="button" role="tab" aria-selected="false">
-              <span class="sky-btn-label">☾ Evening</span>
-              <span class="sky-btn-meta">18:00–22:55 · 16</span>
-            </button>
-          </div>
-
-          <!-- Curated Discovery Chips -->
-          <div class="quick-chips">
-            <span class="chip-label">Explore:</span>
-            <button class="curated-chip" data-preset="nye3n" type="button" aria-pressed="false">✨ 3-Night NYE Bundle</button>
-            <button class="curated-chip" id="hero-train-chip" type="button" aria-pressed="false">🚆 Flight + Train ≤ 1h</button>
-            <button class="curated-chip" data-preset="short" type="button" aria-pressed="false">⚡ Under 2h Hop</button>
-            <button class="curated-chip" data-preset="nye" type="button" aria-pressed="false">🎆 NYE Fireworks Icons</button>
-            <button class="curated-chip" data-preset="km" type="button" aria-pressed="false">🇲🇹 KM Malta Flagship</button>
-            <button class="curated-chip" data-preset="warm" type="button" aria-pressed="false">🌴 Warm &amp; Med</button>
-            <button class="curated-chip" data-preset="budget" type="button" aria-pressed="false">💶 Base Fare &lt; €95</button>
-          </div>
         </div>
 
         <!-- Interactive SVG Europe & Mediterranean Flight Map -->
-        <div class="map-card">
+        <div class="map-card" id="hero-map-card">
           <div class="map-toolbar">
             <div class="map-toolbar-group">
               <button class="map-pill active" id="toggle-arcs-anim" type="button" aria-pressed="true">✦ Live Flight Arcs</button>
@@ -1901,105 +1908,80 @@
     <!-- Sticky Global Trip Configurator & Filter Bar -->
     <div class="container config-dock-wrap">
       <div class="config-dock" aria-label="Trip options and flight filters">
-        <div class="dock-row">
-          <!-- Stay Length & 3-Night NYE Option -->
-          <div class="option-group">
-            <span class="group-title">Stay</span>
-            <div class="seg-control" id="dock-stay-control">
-              <button class="seg-btn" data-stay="oneway" type="button" aria-pressed="false">One-Way</button>
-              <button class="seg-btn" data-stay="2n" type="button" aria-pressed="false">2N</button>
-              <button class="seg-btn active" data-stay="3n" type="button" aria-pressed="true">3N (NYE)</button>
-              <button class="seg-btn" data-stay="4n" type="button" aria-pressed="false">4N</button>
-              <button class="seg-btn" data-stay="5n" type="button" aria-pressed="false">5N</button>
-              <button class="seg-btn" data-stay="7n" type="button" aria-pressed="false">7N</button>
-            </div>
-            <span class="stay-date-pill" id="stay-dates-badge">31 Dec → 3 Jan</span>
-          </div>
-
-          <!-- Luggage Toggle -->
-          <div class="option-group">
-            <span class="group-title">Luggage</span>
-            <div class="seg-control" id="dock-bag-control">
-              <button class="seg-btn active" data-bag="personal" type="button" aria-pressed="true">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="6" y="7" width="12" height="13" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8"/></svg>
-                Personal (€0)
-              </button>
-              <button class="seg-btn" data-bag="cabin10" type="button" aria-pressed="false">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 6V3h4v3M9 20v2M15 20v2" stroke="currentColor" stroke-width="1.8"/></svg>
-                10kg Cabin
-              </button>
-              <button class="seg-btn" data-bag="checked20" type="button" aria-pressed="false">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 5V2.5h6V5M5 10h14M8 21v1.5M16 21v1.5" stroke="currentColor" stroke-width="1.8"/></svg>
-                Check-in 20kg
-              </button>
-            </div>
+        <div class="mobile-controls-bar">
+          <span class="mobile-summary-pill" id="mobile-filter-summary">2N · 4★ · All</span>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <button class="mobile-action-btn" id="toggle-filters-btn" type="button" aria-expanded="false" aria-controls="dock-panel">
+              ⚙ Filters <span class="filter-count-dot" id="active-filter-count" style="display:none">0</span>
+            </button>
+            <button class="mobile-action-btn" id="toggle-map-btn" type="button" aria-expanded="false" aria-controls="hero-map-card">🗺 Map</button>
           </div>
         </div>
 
-        <div class="dock-row">
-          <!-- Hotel Toggle -->
-          <div class="option-group">
-            <span class="group-title" id="hotel-group-title">Hotel (3N)</span>
-            <div class="seg-control" id="dock-hotel-control">
-              <button class="seg-btn active" data-hotel="none" type="button" aria-pressed="true">No Hotel</button>
-              <button class="seg-btn" data-hotel="3star" type="button" aria-pressed="false">3★ Boutique</button>
-              <button class="seg-btn" data-hotel="4star" type="button" aria-pressed="false">4★ Design</button>
-              <button class="seg-btn" data-hotel="5star" type="button" aria-pressed="false">5★ Luxury</button>
+        <div class="dock-panel" id="dock-panel">
+          <div class="dock-row">
+            <!-- Stay Length (1–3 Nights) -->
+            <div class="option-group">
+              <span class="group-title">Stay</span>
+              <div class="seg-control" id="dock-stay-control">
+                <button class="seg-btn" data-stay="1n" type="button" aria-pressed="false">1N</button>
+                <button class="seg-btn active" data-stay="2n" type="button" aria-pressed="true">2N</button>
+                <button class="seg-btn" data-stay="3n" type="button" aria-pressed="false">3N</button>
+              </div>
+              <span class="stay-date-pill" id="stay-dates-badge">31 Dec → 2 Jan</span>
             </div>
-          </div>
 
-          <!-- Car Rental Toggle -->
-          <div class="option-group">
-            <span class="group-title" id="car-group-title">Car (3D)</span>
-            <div class="seg-control" id="dock-car-control">
-              <button class="seg-btn active" data-car="none" type="button" aria-pressed="true">No Car</button>
-              <button class="seg-btn" data-car="compact" type="button" aria-pressed="false">Compact</button>
-              <button class="seg-btn" data-car="suv" type="button" aria-pressed="false">SUV</button>
-              <button class="seg-btn" data-car="luxury" type="button" aria-pressed="false">Luxury</button>
+            <!-- Hotel Toggle (4★ / 5★) -->
+            <div class="option-group">
+              <span class="group-title" id="hotel-group-title">Hotel (2N)</span>
+              <div class="seg-control" id="dock-hotel-control">
+                <button class="seg-btn active" data-hotel="4star" type="button" aria-pressed="true">4★</button>
+                <button class="seg-btn" data-hotel="5star" type="button" aria-pressed="false">5★</button>
+              </div>
             </div>
-          </div>
-        </div>
 
-        <div class="dock-row">
-          <div class="option-group">
-            <span class="group-title">Mode</span>
-            <div class="seg-control" id="dock-transport-control">
-              <button class="seg-btn active" data-transport="all" type="button" aria-pressed="true">All (90)</button>
-              <button class="seg-btn" data-transport="direct" type="button" aria-pressed="false">✈ Direct (60)</button>
-              <button class="seg-btn" data-transport="train" type="button" aria-pressed="false">🚆 + Train ≤ 1h (30)</button>
+            <!-- Transport Mode -->
+            <div class="option-group">
+              <span class="group-title">Mode</span>
+              <div class="seg-control" id="dock-transport-control">
+                <button class="seg-btn active" data-transport="all" type="button" aria-pressed="true">All</button>
+                <button class="seg-btn" data-transport="direct" type="button" aria-pressed="false">✈ Direct</button>
+                <button class="seg-btn" data-transport="train" type="button" aria-pressed="false">🚆 Train ≤1h</button>
+              </div>
             </div>
-          </div>
 
-          <div class="option-group">
-            <span class="group-title">Time Slot</span>
-            <div class="seg-control" id="dock-period-control">
-              <button class="seg-btn active" data-period="all" type="button" aria-pressed="true">All (89)</button>
-              <button class="seg-btn" data-period="morning" type="button" aria-pressed="false">Morning (40)</button>
-              <button class="seg-btn" data-period="afternoon" type="button" aria-pressed="false">Afternoon (33)</button>
-              <button class="seg-btn" data-period="evening" type="button" aria-pressed="false">Evening (16)</button>
+            <!-- Time Slot -->
+            <div class="option-group">
+              <span class="group-title">Time</span>
+              <div class="seg-control" id="dock-period-control">
+                <button class="seg-btn active" data-period="all" type="button" aria-pressed="true">All</button>
+                <button class="seg-btn" data-period="morning" type="button" aria-pressed="false">Morning</button>
+                <button class="seg-btn" data-period="afternoon" type="button" aria-pressed="false">Afternoon</button>
+                <button class="seg-btn" data-period="evening" type="button" aria-pressed="false">Evening</button>
+              </div>
             </div>
-          </div>
 
-          <div class="dock-filters">
-            <div class="search-box">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <input class="input-field" id="search-input" type="search" aria-label="Search destination city, train hub, airport code, or airline" placeholder="Search city, train hub, IATA, airline…" />
+            <div class="dock-filters">
+              <div class="search-box">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                <input class="input-field" id="search-input" type="search" aria-label="Search destination city, train hub, airport code, or airline" placeholder="Search city, train hub, IATA, airline…" />
+              </div>
+              <select class="select-field" id="region-select" aria-label="Filter by region">
+                <option value="all">All Regions</option>
+                <option value="Italy & Med">Italy &amp; Mediterranean</option>
+                <option value="UK & Ireland">UK &amp; Ireland</option>
+                <option value="Western Europe">Western Europe</option>
+                <option value="Central & East">Central &amp; Eastern Europe</option>
+                <option value="Nordic & Baltic">Nordic &amp; Baltic</option>
+                <option value="Middle East & Africa">Near East &amp; North Africa</option>
+              </select>
+              <select class="select-field" id="sort-select" aria-label="Sort destinations">
+                <option value="time">Sort: Earliest Departure</option>
+                <option value="duration">Sort: Shortest Journey</option>
+                <option value="price">Sort: Lowest Est. Total</option>
+                <option value="freq">Sort: Most Flights</option>
+              </select>
             </div>
-            <select class="select-field" id="region-select" aria-label="Filter by region">
-              <option value="all">All Regions</option>
-              <option value="Italy & Med">Italy &amp; Mediterranean</option>
-              <option value="UK & Ireland">UK &amp; Ireland</option>
-              <option value="Western Europe">Western Europe</option>
-              <option value="Central & East">Central &amp; Eastern Europe</option>
-              <option value="Nordic & Baltic">Nordic &amp; Baltic</option>
-              <option value="Middle East & Africa">Near East &amp; North Africa</option>
-            </select>
-            <select class="select-field" id="sort-select" aria-label="Sort destinations">
-              <option value="time">Sort: Earliest Departure</option>
-              <option value="duration">Sort: Shortest Journey</option>
-              <option value="price">Sort: Lowest Est. Total</option>
-              <option value="freq">Sort: Most Flights</option>
-            </select>
           </div>
         </div>
       </div>
@@ -2016,10 +1998,7 @@
 
     <footer class="container footer">
       <div>
-        <strong style="color:var(--ink)">Malta Direct · 31 Dec 2026 NYE Edition</strong> — Schedule sourced via Firecrawl from Malta International Airport (MLA) / FlightsFrom Winter 2026–2027 timetable (89 direct departures, CET local time).
-      </div>
-      <div>
-        Estimated flight, luggage, hotel (31 Dec–3 Jan) &amp; car prices are indicative guides; confirm live rates at booking links.
+        <strong style="color:var(--ink)">Malta Direct · 31 Dec 2026</strong> — 89 MLA direct flights + 30 train cities (≤1h). Indicative prices — confirm live rates when booking.
       </div>
     </footer>
   </div>
@@ -2266,12 +2245,9 @@
     };
 
     const STAY_MODES = {
-      oneway: { nights: 0, carDays: 1, flightMult: 1,    legMult: 1, badge: "One-Way · 31 Dec Only" },
-      "2n":   { nights: 2, carDays: 2, flightMult: 1.85, legMult: 2, badge: "31 Dec → 2 Jan" },
-      "3n":   { nights: 3, carDays: 3, flightMult: 1.85, legMult: 2, badge: "31 Dec → 3 Jan" },
-      "4n":   { nights: 4, carDays: 4, flightMult: 1.85, legMult: 2, badge: "31 Dec → 4 Jan" },
-      "5n":   { nights: 5, carDays: 5, flightMult: 1.85, legMult: 2, badge: "31 Dec → 5 Jan" },
-      "7n":   { nights: 7, carDays: 7, flightMult: 1.85, legMult: 2, badge: "31 Dec → 7 Jan" }
+      "1n": { nights: 1, flightMult: 1.85, legMult: 2, badge: "31 Dec → 1 Jan" },
+      "2n": { nights: 2, flightMult: 1.85, legMult: 2, badge: "31 Dec → 2 Jan" },
+      "3n": { nights: 3, flightMult: 1.85, legMult: 2, badge: "31 Dec → 3 Jan" }
     };
 
     function getDestination(destId) {
@@ -2302,22 +2278,20 @@
     // =========================================================================
     // 2. STATE & PRICING HELPERS
     // =========================================================================
-    const HOTEL_MULT = { none: 0, "3star": 1, "4star": 1.65, "5star": 2.85 };
-    const CAR_MULT = { none: 0, compact: 1, suv: 1.55, luxury: 2.65 };
+    const HOTEL_MULT = { "4star": 1.65, "5star": 2.85 };
 
     const state = {
-      stayMode: "3n",      // oneway | 2n | 3n | 4n | 5n | 7n | custom
+      stayMode: "2n",      // 1n | 2n | 3n
       transport: "all",    // all | direct | train
       period: "all",       // all | morning | afternoon | evening
-      bag: "personal",     // personal | cabin10 | checked20
-      hotel: "none",       // none | 3star | 4star | 5star
-      nights: 3,
-      car: "none",         // none | compact | suv | luxury
-      carDays: 3,
+      bag: "cabin10",      // personal | cabin10 | checked20
+      hotel: "4star",      // 4star | 5star
+      nights: 2,
       search: "",
       region: "all",
       sort: "time",
-      preset: null,
+      filtersOpen: false,
+      mapOpen: false,
       animateArcs: true,
       hoveredIata: null,
       drawerIata: null,
@@ -2389,15 +2363,7 @@
     }
 
     function getStayConfig() {
-      if (STAY_MODES[state.stayMode]) return STAY_MODES[state.stayMode];
-      const n = Math.max(0, state.nights);
-      return {
-        nights: n,
-        carDays: state.carDays,
-        flightMult: n === 0 ? 1 : 1.85,
-        legMult: n === 0 ? 1 : 2,
-        badge: n === 0 ? "One-Way · 31 Dec Only" : `31 Dec → ${checkoutDateShort(n)}`
-      };
+      return STAY_MODES[state.stayMode] || STAY_MODES["2n"];
     }
 
     function getBagFee(airlineCode, bagMode) {
@@ -2424,16 +2390,14 @@
       const baseFlight = Math.round(oneWayBase * stay.flightMult);
       const bagFee = getBagFee(flight.airline, state.bag) * stay.legMult;
       const trainCost = dest.isTrain ? dest.trainFare * stay.legMult : 0;
-      const hotelCost = Math.round(dest.hotelBase * HOTEL_MULT[state.hotel] * state.nights);
-      const carCost = Math.round(dest.carBase * CAR_MULT[state.car] * state.carDays);
+      const hotelCost = Math.round(dest.hotelBase * (HOTEL_MULT[state.hotel] || HOTEL_MULT["4star"]) * stay.nights);
       return {
         flight,
         baseFlight,
         bagFee,
         trainCost,
         hotelCost,
-        carCost,
-        total: baseFlight + bagFee + trainCost + hotelCost + carCost
+        total: baseFlight + bagFee + trainCost + hotelCost
       };
     }
 
@@ -2984,12 +2948,6 @@
         if (periodFilter !== "all" && f.period !== periodFilter) return false;
         if (state.region !== "all" && dest.region !== state.region) return false;
 
-        if (state.preset === "short" && (f.dur + dest.trainMins) >= 120) return false;
-        if (state.preset === "nye" && !dest.tags.includes("nye")) return false;
-        if (state.preset === "km" && f.airline !== "KM") return false;
-        if (state.preset === "warm" && !dest.tags.includes("warm")) return false;
-        if (state.preset === "budget" && (dest.baseFare + dest.trainFare) >= 95) return false;
-
         if (state.search.trim()) {
           const q = state.search.trim().toLowerCase();
           const al = AIRLINES[f.airline];
@@ -3048,23 +3006,17 @@
     function buildCardHTML(destId, periodFlights, idx) {
       const dest = getDestination(destId);
       const hub = AIRPORTS[dest.hubIata];
-      const allApFlights = FLIGHTS.filter(f => f.iata === dest.hubIata);
-      const otherSlots = [...new Set(allApFlights.map(f => f.period))].filter(p => p !== periodFlights[0].period);
-      const bestEst = periodFlights.reduce((best, cur) => {
+      const sortedFlights = periodFlights.slice().sort((a, b) => a.time.localeCompare(b.time));
+      const earliest = sortedFlights[0];
+      const bestEst = sortedFlights.reduce((best, cur) => {
         const b = getEstimateBreakdown(destId, cur);
         return b.total < best.total ? b : best;
-      }, getEstimateBreakdown(destId, periodFlights[0]));
+      }, getEstimateBreakdown(destId, earliest));
 
       const isSaved = state.shortlist.includes(destId);
-      const specialNote = periodFlights.find(f => f.note)?.note;
       const stay = getStayConfig();
-      const addonBits = [];
-      addonBits.push(stay.nights === 0 ? "1-way" : `${stay.nights}N ret`);
-      if (state.bag === "cabin10") addonBits.push("10kg");
-      else if (state.bag === "checked20") addonBits.push("20kg");
-      if (dest.isTrain) addonBits.push(`+€${bestEst.trainCost} rail`);
-      if (state.hotel !== "none" && state.nights > 0) addonBits.push(`${state.hotel.replace("star", "★")}`);
-      if (state.car !== "none") addonBits.push(`${state.carDays}D ${state.car}`);
+      const hotelLabel = state.hotel === "5star" ? "5★" : "4★";
+      const bagLabel = state.bag === "personal" ? "Personal" : (state.bag === "checked20" ? "20kg" : "10kg");
 
       return `
         <article class="dest-card" data-iata="${destId}" data-train="${dest.isTrain ? "true" : "false"}" tabindex="0" aria-label="Plan trip to ${dest.city}, ${dest.country}" style="animation-delay:${Math.min(idx * 20, 260)}ms">
@@ -3074,8 +3026,8 @@
             <div class="card-scrim"></div>
             <div class="card-top-badges">
               ${dest.isTrain
-                ? `<span class="train-pill">🚆 ${dest.hubIata} + ${dest.trainMins}m train</span>`
-                : `<span class="iata-tag">${destId} · ${periodFlights.length} flight${periodFlights.length > 1 ? "s" : ""}</span>`}
+                ? `<span class="train-pill">🚆 ${dest.hubIata} + ${dest.trainMins}m</span>`
+                : `<span class="iata-tag">${destId}</span>`}
               <button class="save-star-btn ${isSaved ? "saved" : ""}" data-save="${destId}" type="button" title="${isSaved ? "Remove from shortlist" : "Save to shortlist"}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? `Remove ${dest.city} from shortlist` : `Save ${dest.city} to shortlist`}">★</button>
             </div>
             <div class="card-title-overlay">
@@ -3083,39 +3035,19 @@
                 <h3 class="card-city">${dest.city}</h3>
                 <div class="card-country">${dest.country}${dest.isTrain ? ` · via ${hub.city}` : ""}</div>
               </div>
-              <span class="card-duration">${dest.isTrain ? `${formatDuration(periodFlights[0].dur)}+${dest.trainMins}m` : formatDuration(periodFlights[0].dur)}</span>
+              <span class="card-duration">${dest.isTrain ? `${formatDuration(earliest.dur)}+${dest.trainMins}m` : formatDuration(earliest.dur)}</span>
             </div>
           </div>
 
           <div class="card-body">
-            ${dest.isTrain ? `<div class="card-special-banner" style="background:rgba(62,201,167,0.12);border-color:rgba(62,201,167,0.36);color:#8EF0D6;">🚆 ${dest.operator} · ~€${dest.trainFare}/way</div>` : ""}
-            ${specialNote ? `<div class="card-special-banner">✦ ${specialNote}</div>` : ""}
-            <div class="flight-chips-list">
-              ${periodFlights.map(f => {
-                const bagFee = getBagFee(f.airline, state.bag);
-                const bagTxt = state.bag === "personal" ? "Free bag" : (bagFee === 0 ? "Incl." : `+€${bagFee * stay.legMult}`);
-                return `
-                  <div class="flight-chip-row">
-                    <div class="flight-chip-left">
-                      <span class="flight-time">${f.time}</span>
-                      <span class="flight-code">${f.code}</span>
-                      <span class="airline-name">${AIRLINES[f.airline].name}</span>
-                    </div>
-                    <span class="bag-badge-inline">${bagTxt}</span>
-                  </div>
-                `;
-              }).join("")}
+            <div class="card-meta-line">
+              <span>${sortedFlights.length} flight${sortedFlights.length > 1 ? "s" : ""} · from ${earliest.time}</span>
+              ${dest.isTrain ? `<span class="card-rail-tag">+€${bestEst.trainCost} rail</span>` : ""}
             </div>
 
-            ${otherSlots.length ? `<div class="other-periods-note">Also departs in: ${otherSlots.map(s => s[0].toUpperCase() + s.slice(1)).join(", ")}</div>` : ""}
-
             <div class="card-footer">
-              <div>
-                <div class="price-label">${stay.nights === 0 ? "1-way est." : `${stay.nights}N bundle est.`}</div>
-                <div class="price-value">€${bestEst.total}</div>
-                <div class="price-sub">${addonBits.join(" · ")}</div>
-              </div>
-              <span class="plan-cta">Plan Trip →</span>
+              <span class="price-sub">${stay.nights}N · ${hotelLabel} · ${bagLabel}</span>
+              <span class="price-value">€${bestEst.total} <span class="card-arrow" aria-hidden="true">→</span></span>
             </div>
           </div>
         </article>
@@ -3126,88 +3058,77 @@
       document.body.setAttribute("data-sky", state.period);
       updateMapFiltering();
 
-      const periodsToShow = state.period === "all" ? ["morning", "afternoon", "evening"] : [state.period];
-      const periodMeta = {
-        morning:   { title: "Morning Departures",   range: "06:00 – 11:59 CET", kicker: "☀ Sunrise & Early Escapes" },
-        afternoon: { title: "Afternoon Departures", range: "12:00 – 17:59 CET", kicker: "◐ Golden Mediterranean Afternoon" },
-        evening:   { title: "Evening Departures",   range: "18:00 – 22:55 CET", kicker: "☾ Twilight & Midnight-Bound" }
-      };
-
+      const byDest = new Map();
       const matchedDirectSet = new Set();
       const matchedTrainSet = new Set();
-      const matchedHubFlights = new Set();
-      const allDestIds = getAllDestinationIds();
-      let html = "";
 
-      for (const p of periodsToShow) {
-        const byDest = new Map();
-        allDestIds.forEach(destId => {
-          const list = getMatchingFlightsForDestination(destId, p);
-          if (list.length) {
-            const dest = getDestination(destId);
-            byDest.set(destId, list);
-            list.forEach(f => matchedHubFlights.add(f.id));
-            if (dest.isTrain) matchedTrainSet.add(destId);
-            else matchedDirectSet.add(destId);
-          }
-        });
+      getAllDestinationIds().forEach(destId => {
+        const list = getMatchingFlightsForDestination(destId, state.period).slice().sort((a, b) => a.time.localeCompare(b.time));
+        if (list.length) {
+          const dest = getDestination(destId);
+          byDest.set(destId, list);
+          if (dest.isTrain) matchedTrainSet.add(destId);
+          else matchedDirectSet.add(destId);
+        }
+      });
 
-        if (!byDest.size) continue;
-
-        const sortedEntries = [...byDest.entries()].sort((a, b) => {
-          const da = getDestination(a[0]);
-          const db = getDestination(b[0]);
-          if (state.sort === "duration") return (a[1][0].dur + da.trainMins) - (b[1][0].dur + db.trainMins);
-          if (state.sort === "freq") return b[1].length - a[1].length || a[1][0].time.localeCompare(b[1][0].time);
-          if (state.sort === "price") return getEstimateBreakdown(a[0], a[1][0]).total - getEstimateBreakdown(b[0], b[1][0]).total;
-          return a[1][0].time.localeCompare(b[1][0].time) || da.trainMins - db.trainMins;
-        });
-
-        const uniqueFlightsInPeriod = new Set();
-        sortedEntries.forEach(([, list]) => list.forEach(f => uniqueFlightsInPeriod.add(f.id)));
-        const meta = periodMeta[p];
-
-        html += `
-          <section class="period-section" id="section-${p}">
-            <div class="period-header">
-              <div>
-                <div class="period-kicker ${p}">${meta.kicker} · ${meta.range}</div>
-                <h2 class="period-title">${meta.title}</h2>
-              </div>
-              <div class="period-stats">${sortedEntries.length} destination${sortedEntries.length === 1 ? "" : "s"} · ${uniqueFlightsInPeriod.size} MLA flight${uniqueFlightsInPeriod.size === 1 ? "" : "s"}</div>
-            </div>
-            <div class="cards-grid">
-              ${sortedEntries.map(([destId, list], i) => buildCardHTML(destId, list, i)).join("")}
-            </div>
-          </section>
-        `;
-      }
+      const sortedEntries = [...byDest.entries()].sort((a, b) => {
+        const da = getDestination(a[0]);
+        const db = getDestination(b[0]);
+        if (state.sort === "duration") return (a[1][0].dur + da.trainMins) - (b[1][0].dur + db.trainMins);
+        if (state.sort === "freq") return b[1].length - a[1].length || a[1][0].time.localeCompare(b[1][0].time);
+        if (state.sort === "price") {
+          const ba = Math.min(...a[1].map(f => getEstimateBreakdown(a[0], f).total));
+          const bb = Math.min(...b[1].map(f => getEstimateBreakdown(b[0], f).total));
+          return ba - bb;
+        }
+        return a[1][0].time.localeCompare(b[1][0].time) || da.trainMins - db.trainMins;
+      });
 
       const container = document.getElementById("sections-container");
-      if (!html) {
+      if (!sortedEntries.length) {
         container.innerHTML = `
           <div class="empty-state">
             <h3 style="font-family:var(--font-display);font-size:1.85rem;margin-bottom:8px;">No destinations match those filters</h3>
-            <p style="color:var(--ink-muted);margin-bottom:16px;">Try clearing your search, switching Direct vs. Train ≤ 1h, or resetting presets.</p>
-            <button class="btn-shortlist" id="empty-reset-btn" type="button">Reset All Filters</button>
+            <p style="color:var(--ink-muted);margin-bottom:16px;">Try clearing your search or resetting filters.</p>
+            <button class="btn-shortlist" id="empty-reset-btn" type="button">Reset Filters</button>
           </div>
         `;
         document.getElementById("empty-reset-btn")?.addEventListener("click", resetAllFilters);
       } else {
-        container.innerHTML = html;
+        container.innerHTML = `
+          <div class="cards-grid">
+            ${sortedEntries.map(([destId, list], i) => buildCardHTML(destId, list, i)).join("")}
+          </div>
+        `;
       }
 
       const stay = getStayConfig();
-      const summary = document.getElementById("results-summary");
-      const modeText = state.transport === "direct"
-        ? `<strong>${matchedDirectSet.size}</strong> direct airport${matchedDirectSet.size === 1 ? "" : "s"}`
+      const hotelLabel = state.hotel === "5star" ? "5★" : "4★";
+      const bagLabel = state.bag === "personal" ? "Personal" : (state.bag === "checked20" ? "20kg" : "10kg");
+      const modePrefix = state.transport === "direct"
+        ? `<strong>${matchedDirectSet.size}</strong> direct`
         : state.transport === "train"
-          ? `<strong>${matchedTrainSet.size}</strong> train cit${matchedTrainSet.size === 1 ? "y" : "ies"} (≤ 1h)`
-          : `<strong>${matchedDirectSet.size}</strong> direct airport${matchedDirectSet.size === 1 ? "" : "s"} + <strong>${matchedTrainSet.size}</strong> train cit${matchedTrainSet.size === 1 ? "y" : "ies"} (≤ 1h)`;
-      summary.innerHTML = `Showing ${modeText} via <strong>${matchedHubFlights.size}</strong> MLA flight${matchedHubFlights.size === 1 ? "" : "s"} · <strong>${stay.badge}</strong>.`;
+          ? `<strong>${matchedTrainSet.size}</strong> train ≤1h`
+          : `<strong>${sortedEntries.length}</strong> destinations`;
+      document.getElementById("results-summary").innerHTML = `${modePrefix} · ${stay.badge} · ${hotelLabel} · ${bagLabel}`;
 
-      const hasActiveFilters = state.period !== "all" || state.transport !== "all" || state.region !== "all" || state.search.trim() !== "" || state.preset !== null;
-      document.getElementById("reset-filters-btn").style.display = hasActiveFilters ? "inline-flex" : "none";
+      const mobMode = state.transport === "train" ? "Train ≤1h" : (state.transport === "direct" ? "Direct" : "All");
+      const mobEl = document.getElementById("mobile-filter-summary");
+      if (mobEl) mobEl.textContent = `${stay.nights}N · ${hotelLabel} · ${mobMode}`;
+
+      const activeFilterCount = [
+        state.transport !== "all",
+        state.period !== "all",
+        state.region !== "all",
+        state.search.trim() !== ""
+      ].filter(Boolean).length;
+      const countDot = document.getElementById("active-filter-count");
+      if (countDot) {
+        countDot.textContent = String(activeFilterCount);
+        countDot.style.display = activeFilterCount > 0 ? "inline-grid" : "none";
+      }
+      document.getElementById("reset-filters-btn").style.display = activeFilterCount > 0 ? "inline-flex" : "none";
 
       container.querySelectorAll(".dest-card").forEach(card => {
         const destId = card.dataset.iata;
@@ -3278,10 +3199,8 @@
       const selectedFlight = allFlights.find(f => f.id === state.drawerFlightId) || allFlights[0];
       const al = AIRLINES[selectedFlight.airline];
       const est = getEstimateBreakdown(destId, selectedFlight);
-      const distKm = haversineKm(MLA.lat, MLA.lon, dest.lat, dest.lon);
-      const bearing = compassBearing(MLA.lat, MLA.lon, dest.lat, dest.lon);
       const stay = getStayConfig();
-      const checkout = checkoutDateISO(Math.max(1, state.nights));
+      const checkout = checkoutDateISO(stay.nights);
       const isSaved = state.shortlist.includes(destId);
 
       const drawerBody = document.getElementById("drawer-body");
@@ -3294,36 +3213,30 @@
           <div class="drawer-hero-info">
             <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
               <div>
-                <div style="display:inline-block;padding:3px 8px;border-radius:6px;background:rgba(11,16,27,0.78);border:1px solid rgba(255,255,255,0.12);font-family:var(--font-mono);font-size:12px;color:${dest.isTrain ? "#8EF0D6" : "var(--gold-bright)"};margin-bottom:6px;">${dest.isTrain ? `🚆 MLA → ${dest.hubIata} + ${dest.trainMins}m Train` : `${destId} · ${dest.airport}`}</div>
+                <div style="display:inline-block;padding:3px 8px;border-radius:6px;background:rgba(11,16,27,0.78);border:1px solid rgba(255,255,255,0.12);font-family:var(--font-mono);font-size:12px;color:${dest.isTrain ? "#8EF0D6" : "var(--gold-bright)"};margin-bottom:6px;">${dest.isTrain ? `🚆 MLA → ${dest.hubIata} + ${dest.trainMins}m` : destId}</div>
                 <h2 id="drawer-city-title" style="font-family:var(--font-display);font-size:2.2rem;line-height:1;font-weight:600;color:#fff;">${dest.city}, ${dest.country}</h2>
               </div>
               <button class="save-star-btn ${isSaved ? "saved" : ""}" id="drawer-save-btn" type="button" title="${isSaved ? "Remove from shortlist" : "Save to shortlist"}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? `Remove ${dest.city} from shortlist` : `Save ${dest.city} to shortlist`}">★</button>
             </div>
             <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin-top:8px;">
-              ${distKm} km ${bearing} of Malta · Flight ${formatDuration(selectedFlight.dur)}${dest.isTrain ? ` + ${dest.trainMins}m Rail (${formatDuration(selectedFlight.dur + dest.trainMins)} total)` : ""}
+              Flight ${formatDuration(selectedFlight.dur)}${dest.isTrain ? ` + ${dest.trainMins}m train` : ""}
             </div>
           </div>
         </div>
 
         <div class="drawer-content">
-          <div class="nye-tip-box">
-            <strong>New Year's Eve Vibe</strong>
-            ${dest.nyeTip}
-          </div>
-
           ${dest.isTrain ? `
             <div class="rail-drawer-box">
-              <strong>🚆 Connecting Rail Segment (≤ 1h)</strong>
-              <div>${hub.city} (${dest.hubIata}) → ${dest.city} in <strong>${dest.trainMins} min</strong> via <strong>${dest.operator}</strong>.</div>
-              <div style="margin-top:4px;font-size:12px;color:var(--ink-soft);">${dest.directFromAirport ? "Direct airport rail station at terminal." : `Short metro/shuttle from ${dest.hubIata} to central station.`} Est. €${dest.trainFare} each way${stay.legMult === 2 ? ` (€${est.trainCost} return)` : ""}.</div>
+              <strong>🚆 Connecting Rail (≤ 1h)</strong>
+              <div>${hub.city} (${dest.hubIata}) → ${dest.city} · <strong>${dest.trainMins}m</strong> via <strong>${dest.operator}</strong> (~€${dest.trainFare}/way)</div>
             </div>
           ` : ""}
 
           <!-- Select Flight -->
           <div>
             <div class="drawer-section-title">
-              <span>1. Choose 31 Dec Flight to ${dest.isTrain ? `${hub.city} (${dest.hubIata})` : destId} (${allFlights.length})</span>
-              <span style="color:var(--ink-soft)">${stay.nights === 0 ? "1-Way" : `${stay.nights}N Ret`}</span>
+              <span>1. Flights (${allFlights.length})</span>
+              <span style="color:var(--ink-soft)">${stay.nights}N Ret</span>
             </div>
             <div class="flight-radio-list">
               ${allFlights.map(f => {
@@ -3338,7 +3251,7 @@
                         <span class="flight-code">${f.code}</span>
                         <span style="font-size:12px;color:var(--ink-soft);text-transform:capitalize">${f.period}</span>
                       </div>
-                      <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${fal.name}${f.note ? ` · ${f.note}` : ""}</div>
+                      <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${fal.name}</div>
                     </div>
                     <div style="font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:var(--gold-bright);">€${getFlightCost(f)}</div>
                   </button>
@@ -3347,17 +3260,56 @@
             </div>
           </div>
 
+          <!-- Stay Length -->
+          <div>
+            <div class="drawer-section-title">
+              <span>2. Stay (1–3 Nights)</span>
+              <span style="color:var(--ink-soft)">${stay.badge}</span>
+            </div>
+            <div class="option-grid-3">
+              ${[
+                { id: "1n", label: "1 Night", sub: "31 Dec → 1 Jan" },
+                { id: "2n", label: "2 Nights", sub: "31 Dec → 2 Jan" },
+                { id: "3n", label: "3 Nights", sub: "31 Dec → 3 Jan" }
+              ].map(s => `
+                <button class="tier-btn ${state.stayMode === s.id ? "selected" : ""}" data-drawer-stay="${s.id}" type="button" aria-pressed="${state.stayMode === s.id ? "true" : "false"}">
+                  <div>${s.label}</div>
+                  <div style="font-family:var(--font-mono);font-size:12px;margin-top:2px;">${s.sub.replace("31 Dec → ", "→ ")}</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Hotel -->
+          <div>
+            <div class="drawer-section-title">
+              <span>3. Hotel (${stay.nights}N)</span>
+              <span style="color:var(--ink-soft)">Check-in 31 Dec</span>
+            </div>
+            <div class="option-grid-2">
+              ${[
+                { id: "4star", label: "4★ Design" },
+                { id: "5star", label: "5★ Luxury" }
+              ].map(h => `
+                <button class="tier-btn ${state.hotel === h.id ? "selected" : ""}" data-drawer-hotel="${h.id}" type="button" aria-pressed="${state.hotel === h.id ? "true" : "false"}">
+                  <div>${h.label}</div>
+                  <div style="font-family:var(--font-mono);font-size:12px;margin-top:2px;">€${Math.round(dest.hotelBase * HOTEL_MULT[h.id])}/nt</div>
+                </button>
+              `).join("")}
+            </div>
+          </div>
+
           <!-- Luggage -->
           <div>
             <div class="drawer-section-title">
-              <span>2. Luggage Option (${al.name})</span>
-              <span style="color:var(--ink-soft)">${selectedFlight.code} · ${stay.legMult === 2 ? "Round-trip" : "One-way"}</span>
+              <span>4. Luggage (${al.name})</span>
+              <span style="color:var(--ink-soft)">Round-trip</span>
             </div>
             <div class="bag-cards-grid">
               ${[
-                { id: "personal", label: "Personal Bag", sub: "40×30×20 cm", fee: 0 },
+                { id: "personal", label: "Personal", sub: "Underseat", fee: 0 },
                 { id: "cabin10", label: "10kg Cabin", sub: "55×40×20 cm", fee: al.cabin10Fee * stay.legMult },
-                { id: "checked20", label: "Check-in 20kg", sub: "Hold luggage", fee: al.checked20Fee * stay.legMult }
+                { id: "checked20", label: "20kg Hold", sub: "Checked bag", fee: al.checked20Fee * stay.legMult }
               ].map(b => `
                 <button class="bag-option-card ${state.bag === b.id ? "selected" : ""}" data-drawer-bag="${b.id}" type="button" aria-pressed="${state.bag === b.id ? "true" : "false"}">
                   <strong style="font-size:12.5px;color:var(--ink)">${b.label}</strong>
@@ -3366,80 +3318,27 @@
                 </button>
               `).join("")}
             </div>
-            <div style="font-size:12px;color:var(--ink-soft);margin-top:7px;">${al.policy}</div>
-          </div>
-
-          <!-- Hotel -->
-          <div>
-            <div class="drawer-section-title">
-              <span>3. Hotel Stay (Check-in 31 Dec)</span>
-              <span class="stepper">
-                <button type="button" id="nights-minus" aria-label="Decrease nights" ${state.nights <= 0 ? "disabled" : ""}>−</button>
-                <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink)">${state.nights === 0 ? "0N (1-Way)" : `${state.nights}N`}</span>
-                <button type="button" id="nights-plus" aria-label="Increase nights" ${state.nights >= 7 ? "disabled" : ""}>+</button>
-              </span>
-            </div>
-            <div class="option-grid-4">
-              ${[
-                { id: "none", label: "None" },
-                { id: "3star", label: "3★ Boutique" },
-                { id: "4star", label: "4★ Design" },
-                { id: "5star", label: "5★ Luxury" }
-              ].map(h => `
-                <button class="tier-btn ${state.hotel === h.id ? "selected" : ""}" data-drawer-hotel="${h.id}" type="button" aria-pressed="${state.hotel === h.id ? "true" : "false"}">
-                  <div>${h.label}</div>
-                  <div style="font-family:var(--font-mono);font-size:12px;margin-top:2px;">${h.id === "none" ? "€0" : `€${Math.round(dest.hotelBase * HOTEL_MULT[h.id])}/nt`}</div>
-                </button>
-              `).join("")}
-            </div>
-          </div>
-
-          <!-- Car Rental -->
-          <div>
-            <div class="drawer-section-title">
-              <span>4. Airport Car Rental (${dest.hubIata})</span>
-              <span class="stepper">
-                <button type="button" id="days-minus" aria-label="Decrease car days" ${state.carDays <= 1 ? "disabled" : ""}>−</button>
-                <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink)">${state.carDays}D</span>
-                <button type="button" id="days-plus" aria-label="Increase car days" ${state.carDays >= 7 ? "disabled" : ""}>+</button>
-              </span>
-            </div>
-            <div class="option-grid-4">
-              ${[
-                { id: "none", label: "No Car" },
-                { id: "compact", label: "Compact" },
-                { id: "suv", label: "SUV" },
-                { id: "luxury", label: "Luxury" }
-              ].map(c => `
-                <button class="tier-btn ${state.car === c.id ? "selected" : ""}" data-drawer-car="${c.id}" type="button" aria-pressed="${state.car === c.id ? "true" : "false"}">
-                  <div>${c.label}</div>
-                  <div style="font-family:var(--font-mono);font-size:12px;margin-top:2px;">${c.id === "none" ? "€0" : `€${Math.round(dest.carBase * CAR_MULT[c.id])}/d`}</div>
-                </button>
-              `).join("")}
-            </div>
           </div>
 
           <!-- Cost Breakdown -->
           <div class="cost-breakdown">
-            <div class="cost-row"><span>${stay.nights === 0 ? "One-Way" : `${stay.nights}N Round-Trip`} Flight (${selectedFlight.code} · ${al.name})</span><span>€${est.baseFlight}</span></div>
-            <div class="cost-row"><span>Luggage (${state.bag === "personal" ? "Personal Bag" : state.bag === "cabin10" ? "10kg Cabin" : "Check-in 20kg"}${stay.legMult === 2 && est.bagFee > 0 ? " ×2" : ""})</span><span>${est.bagFee === 0 ? "€0 (Incl.)" : `€${est.bagFee}`}</span></div>
-            ${dest.isTrain ? `<div class="cost-row" style="color:#8EF0D6;"><span>Rail (${dest.hubIata} ↔ ${dest.city} · ${dest.trainMins}m${stay.legMult === 2 ? " ×2" : ""})</span><span>€${est.trainCost}</span></div>` : ""}
-            <div class="cost-row"><span>Hotel (${state.hotel === "none" || state.nights === 0 ? "None" : `${state.nights} nights · 31 Dec → ${checkout}`})</span><span>€${est.hotelCost}</span></div>
-            <div class="cost-row"><span>Car Rental (${state.car === "none" ? "None" : `${state.carDays} days · ${state.car}`})</span><span>€${est.carCost}</span></div>
-            <div class="cost-row total"><span>Estimated Trip Total</span><span>€${est.total}</span></div>
+            <div class="cost-row"><span>Flight (${selectedFlight.code} · ${stay.nights}N Ret)</span><span>€${est.baseFlight}</span></div>
+            <div class="cost-row"><span>Luggage (${state.bag === "personal" ? "Personal" : state.bag === "cabin10" ? "10kg Cabin" : "20kg Hold"})</span><span>${est.bagFee === 0 ? "€0" : `€${est.bagFee}`}</span></div>
+            ${dest.isTrain ? `<div class="cost-row" style="color:#8EF0D6;"><span>Rail (${dest.hubIata} ↔ ${dest.city} · ${dest.trainMins}m ×2)</span><span>€${est.trainCost}</span></div>` : ""}
+            <div class="cost-row"><span>Hotel (${state.hotel === "5star" ? "5★" : "4★"} · ${stay.nights}N)</span><span>€${est.hotelCost}</span></div>
+            <div class="cost-row total"><span>Estimated Total</span><span>€${est.total}</span></div>
           </div>
 
           <!-- Deep Links -->
           <div class="booking-links">
-            <a class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/travel/flights?q=${encodeURIComponent(state.nights === 0 ? `Nonstop flights from MLA to ${dest.hubIata} on 2026-12-31` : `Flights from MLA to ${dest.hubIata} on 2026-12-31 returning ${checkout}`)}">✈ Check Flight</a>
-            ${dest.isTrain ? `<a class="ext-link-btn" style="border-color:rgba(62,201,167,0.45);color:#8EF0D6;" target="_blank" rel="noopener noreferrer" href="https://www.thetrainline.com/en/train-times/${encodeURIComponent(hub.city.toLowerCase().replace(/\s+/g, "-"))}-to-${encodeURIComponent(dest.city.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}">🚆 Train Tickets</a>` : ""}
-            <a class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(dest.city)}&checkin=2026-12-31&checkout=${checkout}">🏨 Hotels (${Math.max(1, state.nights)}N)</a>
-            <a class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="https://www.kayak.com/cars/${dest.hubIata}/2026-12-31/${checkout}">🚗 Car Rental</a>
+            <a class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from MLA to ${dest.hubIata} on 2026-12-31 returning ${checkout}`)}">✈ Flights</a>
+            ${dest.isTrain ? `<a class="ext-link-btn" style="border-color:rgba(62,201,167,0.45);color:#8EF0D6;" target="_blank" rel="noopener noreferrer" href="https://www.thetrainline.com/en/train-times/${encodeURIComponent(hub.city.toLowerCase().replace(/\s+/g, "-"))}-to-${encodeURIComponent(dest.city.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}">🚆 Train</a>` : ""}
+            <a class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(dest.city)}&checkin=2026-12-31&checkout=${checkout}">🏨 Hotels (${stay.nights}N)</a>
           </div>
         </div>
       `;
 
-      document.getElementById("drawer-close-btn").addEventListener("click", closeTripDrawer);
+      document.getElementById("drawer-close-btn").addEventListener("click", () => closeTripDrawer(true));
       document.getElementById("drawer-save-btn").addEventListener("click", () => {
         toggleShortlist(destId);
         renderDrawer();
@@ -3448,6 +3347,13 @@
       drawerBody.querySelectorAll("[data-select-flight]").forEach(el => {
         el.addEventListener("click", () => {
           state.drawerFlightId = el.dataset.selectFlight;
+          renderDrawer();
+        });
+      });
+
+      drawerBody.querySelectorAll("[data-drawer-stay]").forEach(el => {
+        el.addEventListener("click", () => {
+          setStayMode(el.dataset.drawerStay);
           renderDrawer();
         });
       });
@@ -3464,46 +3370,6 @@
           setHotelOption(el.dataset.drawerHotel);
           renderDrawer();
         });
-      });
-
-      drawerBody.querySelectorAll("[data-drawer-car]").forEach(el => {
-        el.addEventListener("click", () => {
-          setCarOption(el.dataset.drawerCar);
-          renderDrawer();
-        });
-      });
-
-      document.getElementById("nights-minus").addEventListener("click", () => {
-        if (state.nights > 0) {
-          const next = state.nights === 2 ? 0 : state.nights - 1;
-          syncCustomNights(next);
-          renderDrawer();
-          renderSections();
-        }
-      });
-      document.getElementById("nights-plus").addEventListener("click", () => {
-        if (state.nights < 7) {
-          const next = state.nights === 0 ? 2 : state.nights + 1;
-          syncCustomNights(next);
-          renderDrawer();
-          renderSections();
-        }
-      });
-      document.getElementById("days-minus").addEventListener("click", () => {
-        if (state.carDays > 1) {
-          state.carDays--;
-          document.getElementById("car-group-title").textContent = `Car (${state.carDays}D)`;
-          renderDrawer();
-          renderSections();
-        }
-      });
-      document.getElementById("days-plus").addEventListener("click", () => {
-        if (state.carDays < 7) {
-          state.carDays++;
-          document.getElementById("car-group-title").textContent = `Car (${state.carDays}D)`;
-          renderDrawer();
-          renderSections();
-        }
       });
     }
 
@@ -3554,12 +3420,11 @@
                 <strong style="font-family:var(--font-display);font-size:1.45rem;color:#fff">${dest.city}</strong>
                 <span class="flight-code">${dest.isTrain ? `🚆 ${dest.hubIata}+${dest.trainMins}m` : destId}</span>
               </div>
-              <div style="font-size:12px;color:var(--ink-muted)">${dest.country} · ${formatDuration(apFlights[0].dur + dest.trainMins)} total · ${apFlights.length} flight${apFlights.length > 1 ? "s" : ""}</div>
+              <div style="font-size:12px;color:var(--ink-muted)">${dest.country} · ${formatDuration(apFlights[0].dur + dest.trainMins)} · ${apFlights.length} flight${apFlights.length > 1 ? "s" : ""}</div>
               ${dest.isTrain ? `<div style="font-size:12px;color:#8EF0D6">${dest.operator} (~€${dest.trainFare}/way)</div>` : ""}
               <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink)">${apFlights.map(f => `${f.time} ${f.code}`).join(" · ")}</div>
-              <div style="font-size:12px;color:var(--ink-soft)">${dest.nyeTip}</div>
               <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-family:var(--font-mono);font-size:1.1rem;color:var(--gold-bright)">€${est.total} <span style="font-size:12px;color:var(--ink-soft);font-weight:400;">(${stay.nights === 0 ? "1-way" : `${stay.nights}N`})</span></strong>
+                <strong style="font-family:var(--font-mono);font-size:1.1rem;color:var(--gold-bright)">€${est.total} <span style="font-size:12px;color:var(--ink-soft);font-weight:400;">(${stay.nights}N · ${state.hotel === "5star" ? "5★" : "4★"})</span></strong>
                 <div style="display:flex;gap:6px;">
                   <button class="reset-btn" data-open-from-shortlist="${destId}" type="button">Plan</button>
                   <button class="reset-btn" data-remove-shortlist="${destId}" type="button">✕</button>
@@ -3596,23 +3461,13 @@
         btn.setAttribute("aria-pressed", String(active));
       });
       document.getElementById("stay-dates-badge").textContent = stay.badge;
-      document.getElementById("hotel-group-title").textContent = state.nights === 0 ? "Hotel (0N)" : `Hotel (${state.nights}N)`;
-      document.getElementById("car-group-title").textContent = `Car (${state.carDays}D)`;
-    }
-
-    function syncCustomNights(nights) {
-      state.nights = nights;
-      state.carDays = nights === 0 ? 1 : nights;
-      const key = nights === 0 ? "oneway" : `${nights}n`;
-      state.stayMode = STAY_MODES[key] ? key : "custom";
-      syncStayUI();
+      document.getElementById("hotel-group-title").textContent = `Hotel (${stay.nights}N)`;
     }
 
     function setStayMode(stayKey) {
-      const cfg = STAY_MODES[stayKey] || STAY_MODES["3n"];
-      state.stayMode = STAY_MODES[stayKey] ? stayKey : "3n";
+      const cfg = STAY_MODES[stayKey] || STAY_MODES["2n"];
+      state.stayMode = STAY_MODES[stayKey] ? stayKey : "2n";
       state.nights = cfg.nights;
-      state.carDays = cfg.carDays;
       syncStayUI();
       renderSections();
     }
@@ -3624,21 +3479,11 @@
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-pressed", String(active));
       });
-      const trainChip = document.getElementById("hero-train-chip");
-      if (trainChip) {
-        trainChip.classList.toggle("active", mode === "train");
-        trainChip.setAttribute("aria-pressed", String(mode === "train"));
-      }
       renderSections();
     }
 
     function setPeriod(period) {
       state.period = period;
-      document.querySelectorAll(".sky-btn").forEach(btn => {
-        const active = btn.dataset.period === period;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-selected", String(active));
-      });
       document.querySelectorAll("#dock-period-control .seg-btn").forEach(btn => {
         const active = btn.dataset.period === period;
         btn.classList.toggle("active", active);
@@ -3649,35 +3494,34 @@
 
     function setBagOption(bag) {
       state.bag = bag;
-      document.querySelectorAll("#dock-bag-control .seg-btn").forEach(btn => {
-        const active = btn.dataset.bag === bag;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-pressed", String(active));
-      });
       renderSections();
     }
 
     function setHotelOption(hotel) {
-      state.hotel = hotel;
-      if (hotel !== "none" && state.nights === 0) {
-        syncCustomNights(3);
-      }
+      state.hotel = HOTEL_MULT[hotel] ? hotel : "4star";
       document.querySelectorAll("#dock-hotel-control .seg-btn").forEach(btn => {
-        const active = btn.dataset.hotel === hotel;
+        const active = btn.dataset.hotel === state.hotel;
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-pressed", String(active));
       });
       renderSections();
     }
 
-    function setCarOption(car) {
-      state.car = car;
-      document.querySelectorAll("#dock-car-control .seg-btn").forEach(btn => {
-        const active = btn.dataset.car === car;
-        btn.classList.toggle("active", active);
-        btn.setAttribute("aria-pressed", String(active));
-      });
-      renderSections();
+    function toggleFiltersPanel(force) {
+      state.filtersOpen = typeof force === "boolean" ? force : !state.filtersOpen;
+      document.getElementById("dock-panel")?.classList.toggle("open", state.filtersOpen);
+      const btn = document.getElementById("toggle-filters-btn");
+      if (btn) btn.setAttribute("aria-expanded", String(state.filtersOpen));
+    }
+
+    function toggleMapPanel(force) {
+      state.mapOpen = typeof force === "boolean" ? force : !state.mapOpen;
+      document.getElementById("hero-map-card")?.classList.toggle("mobile-open", state.mapOpen);
+      const btn = document.getElementById("toggle-map-btn");
+      if (btn) {
+        btn.setAttribute("aria-expanded", String(state.mapOpen));
+        btn.classList.toggle("active", state.mapOpen);
+      }
     }
 
     function resetAllFilters() {
@@ -3685,35 +3529,16 @@
       state.transport = "all";
       state.region = "all";
       state.search = "";
-      state.preset = null;
       state.sort = "time";
       document.getElementById("search-input").value = "";
       document.getElementById("region-select").value = "all";
       document.getElementById("sort-select").value = "time";
-      document.querySelectorAll(".curated-chip").forEach(c => {
-        c.classList.remove("active");
-        c.setAttribute("aria-pressed", "false");
-      });
       document.querySelectorAll("#dock-transport-control .seg-btn").forEach(btn => {
         const active = btn.dataset.transport === "all";
         btn.classList.toggle("active", active);
         btn.setAttribute("aria-pressed", String(active));
       });
       setPeriod("all");
-    }
-
-    function updateCountdown() {
-      const target = Date.UTC(2026, 11, 31, 22, 59, 59); // 23:59:59 CET (UTC+1)
-      const diff = target - Date.now();
-      const el = document.getElementById("nye-countdown");
-      if (diff <= 0) {
-        el.textContent = "Happy New Year 2027!";
-        return;
-      }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      el.textContent = `NYE Countdown: ${d}d ${h}h ${m}m`;
     }
 
     // =========================================================================
@@ -3724,55 +3549,24 @@
       buildFlightMap();
       saveShortlist();
       syncStayUI();
-      updateCountdown();
-      setInterval(updateCountdown, 30000);
 
       const heroImg = document.getElementById("hero-art-img");
       if (heroImg && ART_ASSETS.valletta) heroImg.src = ART_ASSETS.valletta;
 
+      document.getElementById("toggle-filters-btn")?.addEventListener("click", () => toggleFiltersPanel());
+      document.getElementById("toggle-map-btn")?.addEventListener("click", () => toggleMapPanel());
+
       document.querySelectorAll("#dock-stay-control .seg-btn").forEach(btn => {
         btn.addEventListener("click", () => setStayMode(btn.dataset.stay));
-      });
-      document.querySelectorAll("#dock-transport-control .seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => setTransportOption(btn.dataset.transport));
-      });
-      document.querySelectorAll(".sky-btn, #dock-period-control .seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => setPeriod(btn.dataset.period));
-      });
-
-      // Luggage / Hotel / Car dock toggles
-      document.querySelectorAll("#dock-bag-control .seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => setBagOption(btn.dataset.bag));
       });
       document.querySelectorAll("#dock-hotel-control .seg-btn").forEach(btn => {
         btn.addEventListener("click", () => setHotelOption(btn.dataset.hotel));
       });
-      document.querySelectorAll("#dock-car-control .seg-btn").forEach(btn => {
-        btn.addEventListener("click", () => setCarOption(btn.dataset.car));
+      document.querySelectorAll("#dock-transport-control .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => setTransportOption(btn.dataset.transport));
       });
-
-      // Curated presets
-      document.querySelectorAll(".curated-chip[data-preset]").forEach(chip => {
-        chip.addEventListener("click", () => {
-          const p = chip.dataset.preset;
-          state.preset = state.preset === p ? null : p;
-          document.querySelectorAll(".curated-chip[data-preset]").forEach(c => {
-            const active = c.dataset.preset === state.preset;
-            c.classList.toggle("active", active);
-            c.setAttribute("aria-pressed", String(active));
-          });
-          if (state.preset === "nye3n") {
-            setStayMode("3n");
-            setBagOption("cabin10");
-            setHotelOption("3star");
-            return;
-          }
-          renderSections();
-        });
-      });
-
-      document.getElementById("hero-train-chip")?.addEventListener("click", () => {
-        setTransportOption(state.transport === "train" ? "all" : "train");
+      document.querySelectorAll("#dock-period-control .seg-btn").forEach(btn => {
+        btn.addEventListener("click", () => setPeriod(btn.dataset.period));
       });
 
       // Search & dropdowns
