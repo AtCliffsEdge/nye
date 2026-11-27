@@ -6,70 +6,74 @@
   <title>Malta Direct · 31 Dec 2026 — One Flight to Ring in 2027</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #060b16;
-      --bg-mid: #0c162b;
-      --bg-glow-1: rgba(230, 184, 106, 0.16);
-      --bg-glow-2: rgba(110, 211, 232, 0.10);
-      --surface: rgba(13, 22, 41, 0.72);
-      --surface-solid: #0f1930;
-      --surface-elevated: rgba(19, 31, 56, 0.86);
-      --ink: #f5efe6;
-      --ink-muted: #b6c0d4;
-      --ink-soft: #7f8ca6;
-      --gold: #e6b86a;
-      --gold-bright: #f7d794;
-      --peach: #f5b278;
-      --cyan: #6ed3e8;
-      --rose: #e68a9c;
-      --border: rgba(230, 184, 106, 0.22);
-      --border-soft: rgba(245, 239, 230, 0.1);
-      --shadow-card: 0 18px 50px rgba(2, 6, 16, 0.55);
-      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --bg-deep: #0B101B;
+      --bg-mid: #101829;
+      --bg-glow-1: rgba(228, 180, 94, 0.08);
+      --bg-glow-2: rgba(62, 201, 167, 0.05);
+      --surface: #121A2A;
+      --surface-solid: #121A2A;
+      --surface-elevated: #182236;
+      --ink: #F4EFE6;
+      --ink-muted: #B8C2D6;
+      --ink-soft: #9BA8C0;
+      --gold: #E4B45E;
+      --gold-bright: #F5D28C;
+      --peach: #F2A365;
+      --cyan: #58C4DD;
+      --emerald: #3EC9A7;
+      --rose: #E68A9C;
+      --border: #364663;
+      --border-soft: #243047;
+      --shadow-card: 0 14px 36px rgba(4, 7, 14, 0.55);
+      --font-display: 'Fraunces', Georgia, serif;
       --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --sky-transition: 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --sky-transition: 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     body[data-sky="morning"] {
-      --bg-deep: #11152c;
-      --bg-mid: #2c213a;
-      --bg-glow-1: rgba(245, 178, 120, 0.25);
-      --bg-glow-2: rgba(230, 138, 156, 0.16);
-      --surface: rgba(22, 23, 46, 0.72);
-      --surface-solid: #191a35;
-      --surface-elevated: rgba(34, 30, 58, 0.88);
-      --gold: #f5b278;
-      --border: rgba(245, 178, 120, 0.26);
+      --bg-deep: #141222;
+      --bg-mid: #1D182F;
+      --bg-glow-1: rgba(242, 163, 101, 0.14);
+      --bg-glow-2: rgba(228, 180, 94, 0.08);
+      --surface: #19182D;
+      --surface-solid: #19182D;
+      --surface-elevated: #23213D;
+      --gold: #F2A365;
+      --border: #4A3D5C;
+      --border-soft: #312842;
     }
 
     body[data-sky="afternoon"] {
-      --bg-deep: #071929;
-      --bg-mid: #12334b;
-      --bg-glow-1: rgba(232, 184, 91, 0.22);
-      --bg-glow-2: rgba(110, 211, 232, 0.2);
-      --surface: rgba(11, 31, 48, 0.72);
-      --surface-solid: #0e263c;
-      --surface-elevated: rgba(16, 44, 67, 0.88);
-      --gold: #ebc06d;
-      --border: rgba(110, 211, 232, 0.25);
+      --bg-deep: #091826;
+      --bg-mid: #112A3E;
+      --bg-glow-1: rgba(88, 196, 221, 0.12);
+      --bg-glow-2: rgba(228, 180, 94, 0.08);
+      --surface: #0F2335;
+      --surface-solid: #0F2335;
+      --surface-elevated: #163047;
+      --gold: #E4B45E;
+      --border: #2C506E;
+      --border-soft: #1E3950;
     }
 
     body[data-sky="evening"] {
-      --bg-deep: #040812;
-      --bg-mid: #0a1226;
-      --bg-glow-1: rgba(230, 184, 106, 0.22);
-      --bg-glow-2: rgba(154, 124, 246, 0.12);
-      --surface: rgba(9, 15, 31, 0.78);
-      --surface-solid: #0a1122;
-      --surface-elevated: rgba(14, 23, 46, 0.92);
-      --gold: #ecc275;
-      --border: rgba(230, 184, 106, 0.28);
+      --bg-deep: #070B14;
+      --bg-mid: #0D1526;
+      --bg-glow-1: rgba(228, 180, 94, 0.12);
+      --bg-glow-2: rgba(62, 201, 167, 0.06);
+      --surface: #101727;
+      --surface-solid: #101727;
+      --surface-elevated: #162035;
+      --gold: #E4B45E;
+      --border: #3A4B6B;
+      --border-soft: #222E45;
     }
 
     * {
@@ -88,23 +92,23 @@
       font-family: var(--font-sans);
       color: var(--ink);
       background:
-        radial-gradient(1200px 680px at 14% 6%, var(--bg-glow-1), transparent 65%),
-        radial-gradient(960px 640px at 86% 12%, var(--bg-glow-2), transparent 65%),
-        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 46%, #050912 100%);
+        radial-gradient(900px 420px at 50% 0%, var(--bg-glow-1), transparent 70%),
+        radial-gradient(760px 460px at 86% 12%, var(--bg-glow-2), transparent 70%),
+        linear-gradient(180deg, var(--bg-mid) 0%, var(--bg-deep) 44%, #080C15 100%);
       background-attachment: fixed;
-      transition: background var(--sky-transition), color 0.4s ease;
+      transition: background var(--sky-transition), color 0.3s ease;
       overflow-x: hidden;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Film grain texture overlay */
+    /* Subtle tactile grain overlay */
     .grain-overlay {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 90;
-      opacity: 0.035;
+      opacity: 0.025;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
@@ -132,8 +136,7 @@
       position: relative;
       z-index: 20;
       border-bottom: 1px solid var(--border-soft);
-      backdrop-filter: blur(14px);
-      background: rgba(6, 11, 22, 0.45);
+      background: rgba(11, 16, 27, 0.94);
     }
 
     .topbar-inner {
@@ -141,7 +144,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 14px 0;
+      padding: 12px 0;
       flex-wrap: wrap;
     }
 
@@ -154,35 +157,34 @@
     }
 
     .brand-emblem {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold);
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 30% 30%, rgba(230, 184, 106, 0.25), rgba(6, 11, 22, 0.9));
-      box-shadow: 0 0 20px rgba(230, 184, 106, 0.18);
+      background: var(--surface);
     }
 
     .brand-title {
       font-family: var(--font-mono);
       font-size: 12px;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-bright);
       font-weight: 600;
     }
 
     .brand-sub {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink-muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.02em;
     }
 
     .topbar-meta {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
 
@@ -190,10 +192,10 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 7px 13px;
-      border-radius: 999px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-soft);
-      background: rgba(13, 22, 41, 0.55);
+      background: var(--surface);
       font-size: 12px;
       color: var(--ink-muted);
       font-family: var(--font-mono);
@@ -204,50 +206,49 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: var(--gold);
-      box-shadow: 0 0 10px var(--gold);
-      animation: pulse-dot 2.2s infinite ease-in-out;
+      background: var(--emerald);
+      animation: pulse-dot 2.4s infinite ease-in-out;
     }
 
     .btn-shortlist {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: linear-gradient(135deg, rgba(230, 184, 106, 0.16), rgba(230, 184, 106, 0.04));
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold);
+      background: var(--surface-elevated);
       color: var(--gold-bright);
       font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      transition: transform 0.18s ease, background 0.18s ease;
     }
 
     .btn-shortlist:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 24px rgba(230, 184, 106, 0.2);
-      background: linear-gradient(135deg, rgba(230, 184, 106, 0.26), rgba(230, 184, 106, 0.08));
+      background: #202D47;
     }
 
     .shortlist-badge {
       display: inline-grid;
       place-items: center;
-      min-width: 20px;
+      min-width: 22px;
       height: 20px;
       padding: 0 6px;
-      border-radius: 999px;
+      border-radius: 6px;
       background: var(--gold);
-      color: #08101e;
+      color: #0B101B;
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Hero Section */
     .hero {
       position: relative;
-      padding: 34px 0 28px;
+      padding: 32px 0 24px;
       overflow: hidden;
     }
 
@@ -255,10 +256,10 @@
       position: absolute;
       inset: 0;
       z-index: -1;
-      opacity: 0.48;
+      opacity: 0.38;
       pointer-events: none;
-      mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.42) 72%, transparent 100%);
-      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.42) 72%, transparent 100%);
+      mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 72%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.35) 72%, transparent 100%);
     }
 
     .hero-backdrop svg {
@@ -274,13 +275,13 @@
       height: 100%;
       object-fit: cover;
       object-position: center 45%;
-      filter: saturate(1.06) contrast(1.04) brightness(0.88);
+      filter: saturate(1.04) contrast(1.04) brightness(0.84);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.18fr);
-      gap: 30px;
+      gap: 28px;
       align-items: center;
     }
 
@@ -289,44 +290,40 @@
       align-items: center;
       gap: 10px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.18em;
+      font-size: 12px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 14px;
+      color: var(--gold-bright);
+      margin-bottom: 12px;
     }
 
     .eyebrow-line {
-      width: 28px;
+      width: 24px;
       height: 1px;
       background: var(--gold);
-      opacity: 0.7;
     }
 
     .hero-title {
       font-family: var(--font-display);
-      font-size: clamp(2.5rem, 4.7vw, 4.35rem);
+      font-size: clamp(2.4rem, 4.4vw, 4.1rem);
       font-weight: 600;
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.015em;
       color: var(--ink);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hero-title em {
       font-style: italic;
       font-weight: 500;
-      background: linear-gradient(120deg, var(--gold-bright), var(--peach), var(--gold));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--gold-bright);
     }
 
     .hero-sub {
-      font-size: 15.5px;
+      font-size: 15px;
       color: var(--ink-muted);
       max-width: 54ch;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     /* Hero Sky Switcher */
@@ -334,7 +331,7 @@
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .sky-btn {
@@ -342,29 +339,30 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 2px;
+      gap: 3px;
       padding: 11px 12px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border-soft);
+      border-top: 2px solid transparent;
       background: var(--surface);
-      backdrop-filter: blur(12px);
       color: var(--ink-muted);
       cursor: pointer;
       text-align: left;
-      transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
     .sky-btn:hover {
       transform: translateY(-2px);
       border-color: var(--border);
       color: var(--ink);
+      background: var(--surface-elevated);
     }
 
     .sky-btn.active {
       border-color: var(--gold);
-      background: linear-gradient(145deg, rgba(230, 184, 106, 0.2), rgba(13, 22, 41, 0.82));
+      border-top-color: var(--gold);
+      background: var(--surface-elevated);
       color: var(--ink);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     .sky-btn-label {
@@ -377,8 +375,9 @@
 
     .sky-btn-meta {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
     }
 
     .sky-btn.active .sky-btn-meta {
@@ -394,7 +393,7 @@
     }
 
     .chip-label {
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--ink-soft);
       font-family: var(--font-mono);
       text-transform: uppercase;
@@ -406,27 +405,35 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border-radius: 999px;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface);
       color: var(--ink-muted);
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .curated-chip:hover {
-      border-color: var(--border);
+      border-color: var(--gold);
       color: var(--ink);
-      background: rgba(230, 184, 106, 0.1);
+      background: var(--surface-elevated);
     }
 
     .curated-chip.active {
       border-color: var(--gold);
-      background: rgba(230, 184, 106, 0.2);
-      color: var(--gold-bright);
+      background: var(--gold);
+      color: #0B101B;
+      font-weight: 600;
+    }
+
+    .curated-chip#hero-train-chip.active {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #0B101B;
+      font-weight: 600;
     }
 
     /* Interactive Map Stage */
@@ -434,10 +441,8 @@
       position: relative;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 46% 78%, rgba(230, 184, 106, 0.12), transparent 55%),
-        linear-gradient(160deg, rgba(13, 24, 46, 0.88), rgba(5, 10, 22, 0.94));
-      box-shadow: var(--shadow-card), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      background: var(--surface);
+      box-shadow: var(--shadow-card);
       overflow: hidden;
     }
 
@@ -468,15 +473,14 @@
       align-items: center;
       gap: 6px;
       padding: 6px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: rgba(6, 11, 22, 0.78);
-      backdrop-filter: blur(10px);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(11, 16, 27, 0.9);
       color: var(--ink-muted);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .map-pill:hover, .map-pill.active {
@@ -487,17 +491,16 @@
     .map-legend {
       position: absolute;
       bottom: 12px;
-      left: 14px;
+      left: 12px;
       z-index: 6;
       display: flex;
       align-items: center;
       gap: 12px;
       padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(6, 11, 22, 0.76);
+      border-radius: var(--radius-sm);
+      background: rgba(11, 16, 27, 0.9);
       border: 1px solid var(--border-soft);
-      backdrop-filter: blur(10px);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink-muted);
       flex-wrap: wrap;
     }
@@ -523,27 +526,27 @@
     }
 
     .map-land {
-      fill: rgba(27, 41, 70, 0.72);
-      stroke: rgba(230, 184, 106, 0.24);
+      fill: #1A253B;
+      stroke: rgba(228, 180, 94, 0.28);
       stroke-width: 0.9;
       stroke-linejoin: round;
     }
 
     .map-graticule {
       fill: none;
-      stroke: rgba(245, 239, 230, 0.045);
+      stroke: rgba(244, 239, 236, 0.05);
       stroke-width: 0.7;
     }
 
     .map-ring {
       fill: none;
-      stroke: rgba(230, 184, 106, 0.13);
+      stroke: rgba(228, 180, 94, 0.16);
       stroke-width: 0.8;
       stroke-dasharray: 3 5;
     }
 
     .map-ring-label {
-      fill: rgba(230, 184, 106, 0.45);
+      fill: rgba(228, 180, 94, 0.55);
       font-family: var(--font-mono);
       font-size: 9px;
       letter-spacing: 0.08em;
@@ -552,7 +555,7 @@
     .flight-arc {
       fill: none;
       stroke-linecap: round;
-      transition: opacity 0.28s ease, stroke-width 0.25s ease, filter 0.25s ease;
+      transition: opacity 0.22s ease, stroke-width 0.2s ease;
       pointer-events: none;
     }
 
@@ -563,12 +566,12 @@
     .flight-arc.highlighted {
       opacity: 1 !important;
       stroke-width: 2.6 !important;
-      filter: drop-shadow(0 0 8px rgba(247, 215, 148, 0.85));
+      filter: drop-shadow(0 0 8px rgba(245, 210, 140, 0.85));
     }
 
     .airport-node {
       cursor: pointer;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.2s ease;
     }
 
     .airport-node.dimmed {
@@ -576,7 +579,7 @@
     }
 
     .airport-dot {
-      transition: r 0.2s ease, fill 0.2s ease;
+      transition: r 0.18s ease, fill 0.18s ease;
     }
 
     .airport-node:hover .airport-dot,
@@ -588,9 +591,9 @@
     .airport-label {
       font-family: var(--font-mono);
       font-size: 9.5px;
-      fill: rgba(245, 239, 230, 0.72);
+      fill: rgba(244, 239, 236, 0.78);
       pointer-events: none;
-      transition: fill 0.2s ease, opacity 0.2s ease;
+      transition: fill 0.18s ease, opacity 0.18s ease;
     }
 
     .airport-node:hover .airport-label,
@@ -601,10 +604,11 @@
 
     .rail-spur {
       fill: none;
+      stroke: #3EC9A7;
       stroke-dasharray: 4 3.5;
-      stroke-width: 1.35;
-      opacity: 0.62;
-      transition: opacity 0.25s ease, stroke-width 0.25s ease;
+      stroke-width: 1.3;
+      opacity: 0.65;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
       pointer-events: none;
     }
 
@@ -615,12 +619,12 @@
     .rail-spur.highlighted {
       opacity: 1 !important;
       stroke-width: 2.3 !important;
-      filter: drop-shadow(0 0 6px rgba(79, 209, 181, 0.85));
+      filter: drop-shadow(0 0 6px rgba(62, 201, 167, 0.85));
     }
 
     .train-node {
       cursor: pointer;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.2s ease;
     }
 
     .train-node.dimmed {
@@ -628,7 +632,7 @@
     }
 
     .train-dot {
-      transition: r 0.2s ease, fill 0.2s ease;
+      transition: r 0.18s ease, fill 0.18s ease;
     }
 
     .train-node:hover .train-dot,
@@ -642,42 +646,49 @@
       align-items: center;
       gap: 6px;
       padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(79, 209, 181, 0.13);
-      border: 1px solid rgba(79, 209, 181, 0.36);
-      color: #7ee8d2;
-      font-size: 11px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 16, 27, 0.92);
+      border: 1px solid #3EC9A7;
+      color: #8EF0D6;
+      font-family: var(--font-mono);
+      font-size: 12px;
       font-weight: 600;
     }
 
     .stay-date-pill {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
       color: var(--gold-bright);
       padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(230, 184, 106, 0.1);
-      border: 1px solid rgba(230, 184, 106, 0.28);
+      border-radius: var(--radius-sm);
+      background: #0B101B;
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
     .rail-drawer-box {
       padding: 13px 15px;
       border-radius: var(--radius-md);
-      background: rgba(79, 209, 181, 0.1);
-      border: 1px solid rgba(79, 209, 181, 0.35);
+      background: rgba(62, 201, 167, 0.1);
+      border: 1px solid #3EC9A7;
       font-size: 13px;
       color: var(--ink-muted);
     }
 
-    .rail-drawer-box strong {
-      color: #7ee8d2;
+    .rail-drawer-box > strong {
+      color: #8EF0D6;
       display: block;
-      margin-bottom: 3px;
-      font-size: 11px;
+      margin-bottom: 4px;
+      font-size: 12px;
       font-family: var(--font-mono);
       text-transform: uppercase;
       letter-spacing: 0.08em;
+    }
+
+    .rail-drawer-box div strong {
+      color: var(--ink);
+      font-weight: 600;
     }
 
     .mla-pulse {
@@ -692,14 +703,13 @@
       position: absolute;
       z-index: 12;
       pointer-events: none;
-      min-width: 225px;
-      max-width: 270px;
+      min-width: 230px;
+      max-width: 280px;
       padding: 12px 14px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border);
-      background: rgba(8, 14, 28, 0.92);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+      background: rgba(11, 16, 27, 0.96);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
       opacity: 0;
       transform: translate(-50%, -108%) scale(0.96);
       transition: opacity 0.16s ease, transform 0.16s ease;
@@ -721,13 +731,13 @@
     .config-dock {
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
-      background: rgba(8, 14, 28, 0.84);
-      backdrop-filter: blur(20px);
-      box-shadow: 0 20px 50px rgba(2, 6, 16, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-      padding: 14px 16px;
+      border-top: 2px solid rgba(228, 180, 94, 0.55);
+      background: rgba(18, 26, 42, 0.97);
+      box-shadow: 0 18px 44px rgba(4, 7, 14, 0.68);
+      padding: 12px 16px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .dock-row {
@@ -735,7 +745,12 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+    }
+
+    .dock-row + .dock-row {
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
     }
 
     .option-group {
@@ -747,8 +762,8 @@
 
     .group-title {
       font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.1em;
+      font-size: 12px;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-soft);
       margin-right: 4px;
@@ -757,8 +772,8 @@
     .seg-control {
       display: inline-flex;
       padding: 3px;
-      border-radius: 11px;
-      background: rgba(255, 255, 255, 0.04);
+      border-radius: 10px;
+      background: #0B101B;
       border: 1px solid var(--border-soft);
       gap: 3px;
       flex-wrap: wrap;
@@ -769,7 +784,7 @@
       align-items: center;
       gap: 6px;
       padding: 6px 11px;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       border: none;
       background: transparent;
       color: var(--ink-muted);
@@ -777,34 +792,44 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.16s ease;
       white-space: nowrap;
     }
 
     .seg-btn:hover {
       color: var(--ink);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.06);
     }
 
     .seg-btn.active {
-      background: linear-gradient(135deg, rgba(230, 184, 106, 0.25), rgba(230, 184, 106, 0.12));
-      color: var(--gold-bright);
-      box-shadow: inset 0 0 0 1px rgba(230, 184, 106, 0.45);
+      background: var(--gold);
+      color: #0B101B;
+      font-weight: 600;
+    }
+
+    .seg-btn[data-transport="train"].active {
+      background: var(--emerald);
+      color: #0B101B;
+      font-weight: 600;
     }
 
     .dock-filters {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      flex: 1;
-      justify-content: flex-end;
+      flex: 1 1 100%;
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-soft);
+      justify-content: flex-start;
     }
 
     .search-box {
       position: relative;
-      flex: 1 1 230px;
-      max-width: 340px;
+      flex: 1 1 260px;
+      min-width: 0;
+      max-width: none;
     }
 
     .search-box svg {
@@ -819,14 +844,14 @@
     .input-field, .select-field {
       width: 100%;
       padding: 8px 12px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-soft);
-      background: rgba(4, 9, 19, 0.7);
+      background: #0B101B;
       color: var(--ink);
       font-family: var(--font-sans);
       font-size: 12.5px;
       outline: none;
-      transition: border-color 0.2s ease;
+      transition: border-color 0.18s ease;
     }
 
     .search-box .input-field {
@@ -863,14 +888,14 @@
     }
 
     .reset-btn {
-      border: 1px solid var(--border-soft);
-      background: transparent;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--ink-muted);
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .reset-btn:hover {
@@ -880,7 +905,7 @@
 
     /* Time-of-Day Sections */
     .period-section {
-      margin-bottom: 52px;
+      margin-bottom: 48px;
     }
 
     .period-header {
@@ -888,8 +913,8 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      padding-bottom: 14px;
-      margin-bottom: 22px;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
       border-bottom: 1px solid var(--border-soft);
       flex-wrap: wrap;
     }
@@ -899,8 +924,8 @@
       align-items: center;
       gap: 8px;
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
+      font-size: 12px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       margin-bottom: 4px;
     }
@@ -918,19 +943,20 @@
 
     .period-stats {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-size: 12px;
       color: var(--ink-muted);
       padding: 6px 12px;
-      border-radius: 999px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-soft);
-      background: rgba(13, 22, 41, 0.5);
+      background: var(--surface);
     }
 
     /* Destination Photo Cards Grid */
     .cards-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-      gap: 20px;
+      gap: 18px;
     }
 
     .dest-card {
@@ -940,25 +966,30 @@
       border-radius: var(--radius-lg);
       border: 1px solid var(--border-soft);
       background: var(--surface);
-      backdrop-filter: blur(12px);
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease;
-      box-shadow: 0 10px 30px rgba(2, 6, 16, 0.38);
-      animation: card-enter 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease, background 0.18s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 26px rgba(4, 7, 14, 0.4);
+      animation: card-enter 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .dest-card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-4px);
       border-color: var(--gold);
-      box-shadow: 0 24px 54px rgba(2, 6, 16, 0.65), 0 0 0 1px rgba(230, 184, 106, 0.25);
+      background: #151F32;
+      box-shadow: 0 20px 44px rgba(4, 7, 14, 0.65);
+    }
+
+    .dest-card[data-train="true"]:hover {
+      border-color: #3EC9A7;
+      box-shadow: 0 20px 44px rgba(62, 201, 167, 0.14), 0 18px 40px rgba(4, 7, 14, 0.6);
     }
 
     .card-media {
       position: relative;
-      height: 186px;
+      height: 180px;
       overflow: hidden;
-      background: #0b1428;
+      background: #0B101B;
     }
 
     .card-art {
@@ -966,7 +997,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      transition: transform 5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-art-img {
@@ -975,18 +1006,18 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 5s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .dest-card:hover .card-art,
     .dest-card:hover .card-art-img {
-      transform: scale(1.08);
+      transform: scale(1.04);
     }
 
     .card-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(6, 11, 22, 0.18) 0%, rgba(6, 11, 22, 0.15) 45%, rgba(7, 13, 26, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(11, 16, 27, 0.22) 0%, rgba(11, 16, 27, 0.14) 45%, rgba(11, 16, 27, 0.94) 100%);
       pointer-events: none;
     }
 
@@ -1006,40 +1037,39 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(6, 11, 22, 0.72);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(245, 239, 230, 0.16);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(11, 16, 27, 0.92);
+      border: 1px solid var(--border);
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--gold-bright);
     }
 
     .save-star-btn {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(245, 239, 230, 0.18);
-      background: rgba(6, 11, 22, 0.7);
-      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      background: rgba(11, 16, 27, 0.88);
       color: var(--ink-muted);
       display: grid;
       place-items: center;
       cursor: pointer;
-      transition: all 0.2s ease;
+      font-size: 14px;
+      transition: all 0.18s ease;
     }
 
     .save-star-btn:hover {
       border-color: var(--gold);
       color: var(--gold-bright);
-      transform: scale(1.08);
+      transform: scale(1.06);
     }
 
     .save-star-btn.saved {
       background: var(--gold);
-      color: #08101e;
+      color: #0B101B;
       border-color: var(--gold);
     }
 
@@ -1061,27 +1091,28 @@
       font-weight: 600;
       line-height: 1.05;
       color: #fff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
     }
 
     .card-country {
       font-size: 12px;
-      color: rgba(245, 239, 230, 0.82);
+      color: var(--ink-muted);
     }
 
     .card-duration {
       font-family: var(--font-mono);
-      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
       color: var(--ink);
-      background: rgba(6, 11, 22, 0.72);
+      background: rgba(11, 16, 27, 0.9);
       padding: 4px 8px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 6px;
+      border: 1px solid var(--border);
       white-space: nowrap;
     }
 
     .card-body {
-      padding: 14px 15px 15px;
+      padding: 14px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -1092,12 +1123,12 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
-      border-radius: 8px;
-      background: rgba(230, 184, 106, 0.14);
-      border: 1px solid rgba(230, 184, 106, 0.34);
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      background: rgba(228, 180, 94, 0.12);
+      border: 1px solid rgba(228, 180, 94, 0.35);
       color: var(--gold-bright);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
     }
 
@@ -1113,9 +1144,9 @@
       justify-content: space-between;
       gap: 8px;
       padding: 7px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: var(--radius-sm);
+      background: #0E1524;
+      border: 1px solid var(--border-soft);
       font-size: 12px;
     }
 
@@ -1128,6 +1159,7 @@
 
     .flight-time {
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
       font-weight: 600;
       color: var(--ink);
       font-size: 12.5px;
@@ -1135,9 +1167,9 @@
 
     .flight-code {
       font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--gold);
-      background: rgba(230, 184, 106, 0.1);
+      font-size: 12px;
+      color: var(--gold-bright);
+      background: rgba(228, 180, 94, 0.12);
       padding: 2px 6px;
       border-radius: 6px;
     }
@@ -1147,18 +1179,19 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      font-size: 11.5px;
+      font-size: 12px;
     }
 
     .bag-badge-inline {
       font-family: var(--font-mono);
-      font-size: 10.5px;
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
       color: var(--ink-soft);
       white-space: nowrap;
     }
 
     .other-periods-note {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink-soft);
       display: flex;
       align-items: center;
@@ -1167,8 +1200,8 @@
 
     .card-footer {
       margin-top: auto;
-      padding-top: 10px;
-      border-top: 1px solid var(--border-soft);
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -1176,23 +1209,24 @@
     }
 
     .price-label {
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--ink-soft);
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       font-family: var(--font-mono);
     }
 
     .price-value {
       font-family: var(--font-mono);
-      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      font-size: 1.3rem;
       font-weight: 600;
       color: var(--gold-bright);
       line-height: 1.15;
     }
 
     .price-sub {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--ink-muted);
     }
 
@@ -1201,18 +1235,18 @@
       align-items: center;
       gap: 6px;
       padding: 8px 13px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: rgba(230, 184, 106, 0.1);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--gold);
+      background: rgba(228, 180, 94, 0.12);
       color: var(--gold-bright);
       font-size: 12px;
       font-weight: 600;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .dest-card:hover .plan-cta {
       background: var(--gold);
-      color: #08101e;
+      color: #0B101B;
     }
 
     /* Slide-over Trip Builder Drawer */
@@ -1220,11 +1254,10 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(3, 6, 14, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(5, 8, 15, 0.78);
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.3s ease;
+      transition: opacity 0.25s ease;
     }
 
     .drawer-backdrop.open {
@@ -1239,11 +1272,11 @@
       bottom: 0;
       width: min(560px, 100vw);
       z-index: 65;
-      background: #0a1224;
+      background: #0B101B;
       border-left: 1px solid var(--border);
-      box-shadow: -24px 0 80px rgba(0, 0, 0, 0.75);
+      box-shadow: -20px 0 70px rgba(0, 0, 0, 0.75);
       transform: translateX(100%);
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -1263,7 +1296,7 @@
       position: relative;
       height: 224px;
       overflow: hidden;
-      background: #0c1730;
+      background: #0B101B;
     }
 
     .drawer-close {
@@ -1274,9 +1307,8 @@
       width: 38px;
       height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      background: rgba(6, 11, 22, 0.78);
-      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      background: rgba(11, 16, 27, 0.9);
       color: #fff;
       font-size: 18px;
       cursor: pointer;
@@ -1295,6 +1327,7 @@
       left: 20px;
       right: 20px;
       z-index: 3;
+      text-shadow: 0 2px 12px rgba(4, 7, 14, 0.9);
     }
 
     .drawer-content {
@@ -1307,7 +1340,7 @@
     .nye-tip-box {
       padding: 13px 15px;
       border-radius: var(--radius-md);
-      background: linear-gradient(135deg, rgba(230, 184, 106, 0.12), rgba(110, 211, 232, 0.06));
+      background: var(--surface);
       border: 1px solid var(--border);
       font-size: 13px;
       color: var(--ink-muted);
@@ -1325,14 +1358,20 @@
 
     .drawer-section-title {
       font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.12em;
+      font-size: 12px;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gold);
+      color: var(--gold-bright);
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
+    }
+
+    .drawer-section-title > span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .flight-radio-list {
@@ -1346,12 +1385,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: inherit;
       padding: 11px 13px;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface);
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .flight-radio-item:hover {
@@ -1360,7 +1403,7 @@
 
     .flight-radio-item.selected {
       border-color: var(--gold);
-      background: rgba(230, 184, 106, 0.13);
+      background: var(--surface-elevated);
     }
 
     .bag-cards-grid {
@@ -1371,12 +1414,12 @@
 
     .bag-option-card {
       padding: 12px 10px;
-      border-radius: 12px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface);
       text-align: center;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1385,7 +1428,7 @@
 
     .bag-option-card.selected {
       border-color: var(--gold);
-      background: rgba(230, 184, 106, 0.15);
+      background: var(--surface-elevated);
     }
 
     .option-grid-4 {
@@ -1396,20 +1439,20 @@
 
     .tier-btn {
       padding: 10px 8px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface);
       color: var(--ink-muted);
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
       text-align: center;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .tier-btn.selected {
       border-color: var(--gold);
-      background: rgba(230, 184, 106, 0.16);
+      background: var(--surface-elevated);
       color: var(--gold-bright);
     }
 
@@ -1417,9 +1460,9 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--surface);
       border: 1px solid var(--border-soft);
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
       padding: 2px 6px;
     }
 
@@ -1427,16 +1470,16 @@
       background: none;
       border: none;
       color: var(--gold-bright);
-      font-size: 15px;
-      width: 22px;
-      height: 22px;
+      font-size: 16px;
+      width: 24px;
+      height: 24px;
       cursor: pointer;
     }
 
     .cost-breakdown {
       padding: 14px 16px;
       border-radius: var(--radius-md);
-      background: rgba(6, 11, 22, 0.72);
+      background: var(--surface);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
@@ -1447,21 +1490,23 @@
       display: flex;
       justify-content: space-between;
       font-size: 13px;
+      font-variant-numeric: tabular-nums;
       color: var(--ink-muted);
     }
 
     .cost-row.total {
       padding-top: 8px;
-      border-top: 1px solid var(--border-soft);
+      border-top: 1px dashed var(--border);
       font-size: 16px;
       font-weight: 700;
       color: var(--gold-bright);
       font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
     .booking-links {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
       gap: 8px;
     }
 
@@ -1471,20 +1516,20 @@
       justify-content: center;
       gap: 6px;
       padding: 11px 10px;
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       border: 1px solid var(--border);
-      background: rgba(230, 184, 106, 0.12);
+      background: var(--surface);
       color: var(--gold-bright);
       text-decoration: none;
       font-size: 12px;
       font-weight: 600;
       text-align: center;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .ext-link-btn:hover {
       background: var(--gold);
-      color: #08101e;
+      color: #0B101B;
     }
 
     /* Shortlist Modal */
@@ -1495,8 +1540,8 @@
       display: grid;
       place-items: center;
       padding: 20px;
-      background: rgba(3, 6, 14, 0.78);
-      backdrop-filter: blur(10px);
+      background: rgba(7, 11, 20, 0.84);
+      backdrop-filter: blur(8px);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
@@ -1513,9 +1558,9 @@
       overflow-y: auto;
       border-radius: var(--radius-lg);
       border: 1px solid var(--border);
-      background: #0a1224;
+      background: var(--surface);
       padding: 24px;
-      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 28px 80px rgba(4, 7, 14, 0.85);
     }
 
     .compare-grid {
@@ -1527,12 +1572,13 @@
 
     .compare-card {
       padding: 15px;
-      border-radius: 14px;
+      border-radius: var(--radius-md);
       border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.03);
+      background: var(--surface-elevated);
       display: flex;
       flex-direction: column;
       gap: 8px;
+      font-variant-numeric: tabular-nums;
     }
 
     /* Empty State & Footer */
@@ -1583,12 +1629,107 @@
       }
     }
 
+    .skip-link {
+      position: fixed;
+      top: -64px;
+      left: 16px;
+      z-index: 120;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      background: var(--gold);
+      color: #0B101B;
+      font-weight: 700;
+      font-size: 13px;
+      text-decoration: none;
+      transition: top 0.15s ease;
+    }
+
+    .skip-link:focus-visible {
+      top: 14px;
+      outline: 2px solid #F4EFE6;
+      outline-offset: 2px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    [tabindex]:not([tabindex="-1"]):focus-visible,
+    .airport-node:focus-visible,
+    .train-node:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    .dest-card:focus-visible {
+      border-color: var(--gold-bright);
+      box-shadow: 0 0 0 2px rgba(245, 210, 140, 0.35), 0 18px 40px rgba(4, 7, 14, 0.6);
+    }
+
+    .dest-card[data-train="true"]:focus-visible {
+      border-color: #3EC9A7;
+      box-shadow: 0 0 0 2px rgba(62, 201, 167, 0.38), 0 18px 40px rgba(4, 7, 14, 0.6);
+    }
+
+    #main-results {
+      scroll-margin-top: 90px;
+    }
+
+    .stepper button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    @media (pointer: coarse) {
+      .seg-btn, .curated-chip, .map-pill, .reset-btn, .btn-shortlist, .input-field, .select-field, .ext-link-btn {
+        min-height: 44px;
+      }
+      .save-star-btn, .drawer-close {
+        width: 44px;
+        height: 44px;
+      }
+      .stepper button {
+        min-width: 44px;
+        min-height: 44px;
+      }
+    }
+
     @media (max-width: 680px) {
       .container {
         width: calc(100% - 24px);
       }
       .config-dock-wrap {
         position: static;
+      }
+      .option-group {
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+      .seg-control {
+        width: 100%;
+      }
+      .dock-filters {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .search-box,
+      .select-field {
+        flex: 1 1 100%;
+        min-width: 0;
+        width: 100%;
+      }
+      .seg-btn, .curated-chip, .map-pill, .reset-btn, .btn-shortlist, .input-field, .select-field, .ext-link-btn {
+        min-height: 44px;
+      }
+      .save-star-btn, .drawer-close {
+        width: 44px;
+        height: 44px;
+      }
+      .stepper button {
+        min-width: 36px;
+        min-height: 36px;
       }
       .bag-cards-grid, .option-grid-4, .booking-links {
         grid-template-columns: 1fr;
@@ -1612,6 +1753,7 @@
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
+    <a class="skip-link" href="#main-results">Skip to destinations &amp; flights</a>
     <!-- Top Header -->
     <header class="topbar">
       <div class="container topbar-inner">
@@ -1633,7 +1775,7 @@
             <span>89 Flights · 60 Airports + 30 Rail Cities (≤1h)</span>
           </div>
           <div class="pill-stat" id="nye-countdown">Countdown loading…</div>
-          <button class="btn-shortlist" id="open-shortlist-btn" type="button">
+          <button class="btn-shortlist" id="open-shortlist-btn" type="button" aria-haspopup="dialog" aria-controls="shortlist-modal">
             <span>★ Shortlist</span>
             <span class="shortlist-badge" id="shortlist-count">0</span>
           </button>
@@ -1662,31 +1804,31 @@
         <div>
           <div class="eyebrow">
             <span class="eyebrow-line"></span>
-            <span>31 December 2026 · Nonstop Only</span>
+            <span>31 December 2026 · Direct Flights + 1h Rail</span>
           </div>
           <h1 class="hero-title">
             One Flight from Malta.<br />
-            <em>Sixty Ways</em> to Ring in 2027.
+            <em>Ninety Ways</em> to Ring in 2027.
           </h1>
           <p class="hero-sub">
-            Every direct departure leaving Malta International Airport (MLA) on New Year's Eve — split across sunrise, golden afternoon, and midnight-bound departures. Compare 10kg cabin &amp; checked luggage rules, boutique hotels, and car rentals in real time.
+            Every direct departure leaving Malta International Airport (MLA) on New Year's Eve — plus 30 nearby cities within an hour by train. Compare 10kg cabin &amp; checked luggage rules, 3-night NYE stays, hotels, and car rentals in real time.
           </p>
 
           <!-- Interactive Time-of-Day Sky Switcher -->
           <div class="sky-switcher" role="tablist" aria-label="Departure time of day">
-            <button class="sky-btn active" data-period="all" type="button">
+            <button class="sky-btn active" data-period="all" type="button" role="tab" aria-selected="true">
               <span class="sky-btn-label">✦ All Day</span>
-              <span class="sky-btn-meta">89 flights · 60 cities</span>
+              <span class="sky-btn-meta">89 flights · 90 places</span>
             </button>
-            <button class="sky-btn" data-period="morning" type="button">
+            <button class="sky-btn" data-period="morning" type="button" role="tab" aria-selected="false">
               <span class="sky-btn-label">☀ Morning</span>
               <span class="sky-btn-meta">06:00–11:59 · 40</span>
             </button>
-            <button class="sky-btn" data-period="afternoon" type="button">
+            <button class="sky-btn" data-period="afternoon" type="button" role="tab" aria-selected="false">
               <span class="sky-btn-label">◐ Afternoon</span>
               <span class="sky-btn-meta">12:00–17:59 · 33</span>
             </button>
-            <button class="sky-btn" data-period="evening" type="button">
+            <button class="sky-btn" data-period="evening" type="button" role="tab" aria-selected="false">
               <span class="sky-btn-label">☾ Evening</span>
               <span class="sky-btn-meta">18:00–22:55 · 16</span>
             </button>
@@ -1695,13 +1837,13 @@
           <!-- Curated Discovery Chips -->
           <div class="quick-chips">
             <span class="chip-label">Explore:</span>
-            <button class="curated-chip" data-preset="nye3n" type="button">✨ 3-Night NYE Bundle</button>
-            <button class="curated-chip" id="hero-train-chip" type="button">🚆 Flight + Train ≤ 1h</button>
-            <button class="curated-chip" data-preset="short" type="button">⚡ Under 2h Hop</button>
-            <button class="curated-chip" data-preset="nye" type="button">🎆 NYE Fireworks Icons</button>
-            <button class="curated-chip" data-preset="km" type="button">🇲🇹 KM Malta Flagship</button>
-            <button class="curated-chip" data-preset="warm" type="button">🌴 Warm &amp; Med</button>
-            <button class="curated-chip" data-preset="budget" type="button">💶 Base Fare &lt; €95</button>
+            <button class="curated-chip" data-preset="nye3n" type="button" aria-pressed="false">✨ 3-Night NYE Bundle</button>
+            <button class="curated-chip" id="hero-train-chip" type="button" aria-pressed="false">🚆 Flight + Train ≤ 1h</button>
+            <button class="curated-chip" data-preset="short" type="button" aria-pressed="false">⚡ Under 2h Hop</button>
+            <button class="curated-chip" data-preset="nye" type="button" aria-pressed="false">🎆 NYE Fireworks Icons</button>
+            <button class="curated-chip" data-preset="km" type="button" aria-pressed="false">🇲🇹 KM Malta Flagship</button>
+            <button class="curated-chip" data-preset="warm" type="button" aria-pressed="false">🌴 Warm &amp; Med</button>
+            <button class="curated-chip" data-preset="budget" type="button" aria-pressed="false">💶 Base Fare &lt; €95</button>
           </div>
         </div>
 
@@ -1709,7 +1851,7 @@
         <div class="map-card">
           <div class="map-toolbar">
             <div class="map-toolbar-group">
-              <button class="map-pill active" id="toggle-arcs-anim" type="button">✦ Live Flight Arcs</button>
+              <button class="map-pill active" id="toggle-arcs-anim" type="button" aria-pressed="true">✦ Live Flight Arcs</button>
               <button class="map-pill" id="spotlight-random" type="button">🎲 Spotlight Destination</button>
             </div>
             <div class="map-toolbar-group">
@@ -1746,10 +1888,10 @@
           <div class="map-tooltip" id="map-tooltip"></div>
 
           <div class="map-legend">
-            <span class="legend-item"><span class="legend-swatch" style="background:#f5b278"></span>Morning</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#6ed3e8"></span>Afternoon</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#e6b86a"></span>Evening</span>
-            <span class="legend-item"><span class="legend-swatch" style="background:#4fd1b5"></span>Train ≤1h</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#F2A365"></span>Morning</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#58C4DD"></span>Afternoon</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#E4B45E"></span>Evening</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:#3EC9A7"></span>Train ≤1h</span>
             <span class="legend-item" style="color:var(--ink-soft)">Click any pin to plan trip</span>
           </div>
         </div>
@@ -1764,12 +1906,12 @@
           <div class="option-group">
             <span class="group-title">Stay</span>
             <div class="seg-control" id="dock-stay-control">
-              <button class="seg-btn" data-stay="oneway" type="button">One-Way</button>
-              <button class="seg-btn" data-stay="2n" type="button">2N</button>
-              <button class="seg-btn active" data-stay="3n" type="button">3N (NYE)</button>
-              <button class="seg-btn" data-stay="4n" type="button">4N</button>
-              <button class="seg-btn" data-stay="5n" type="button">5N</button>
-              <button class="seg-btn" data-stay="7n" type="button">7N</button>
+              <button class="seg-btn" data-stay="oneway" type="button" aria-pressed="false">One-Way</button>
+              <button class="seg-btn" data-stay="2n" type="button" aria-pressed="false">2N</button>
+              <button class="seg-btn active" data-stay="3n" type="button" aria-pressed="true">3N (NYE)</button>
+              <button class="seg-btn" data-stay="4n" type="button" aria-pressed="false">4N</button>
+              <button class="seg-btn" data-stay="5n" type="button" aria-pressed="false">5N</button>
+              <button class="seg-btn" data-stay="7n" type="button" aria-pressed="false">7N</button>
             </div>
             <span class="stay-date-pill" id="stay-dates-badge">31 Dec → 3 Jan</span>
           </div>
@@ -1778,15 +1920,15 @@
           <div class="option-group">
             <span class="group-title">Luggage</span>
             <div class="seg-control" id="dock-bag-control">
-              <button class="seg-btn active" data-bag="personal" type="button">
+              <button class="seg-btn active" data-bag="personal" type="button" aria-pressed="true">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="6" y="7" width="12" height="13" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M9 7V5a3 3 0 0 1 6 0v2" stroke="currentColor" stroke-width="1.8"/></svg>
                 Personal (€0)
               </button>
-              <button class="seg-btn" data-bag="cabin10" type="button">
+              <button class="seg-btn" data-bag="cabin10" type="button" aria-pressed="false">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="6" y="6" width="12" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M10 6V3h4v3M9 20v2M15 20v2" stroke="currentColor" stroke-width="1.8"/></svg>
                 10kg Cabin
               </button>
-              <button class="seg-btn" data-bag="checked20" type="button">
+              <button class="seg-btn" data-bag="checked20" type="button" aria-pressed="false">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none"><rect x="5" y="5" width="14" height="16" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M9 5V2.5h6V5M5 10h14M8 21v1.5M16 21v1.5" stroke="currentColor" stroke-width="1.8"/></svg>
                 Check-in 20kg
               </button>
@@ -1799,10 +1941,10 @@
           <div class="option-group">
             <span class="group-title" id="hotel-group-title">Hotel (3N)</span>
             <div class="seg-control" id="dock-hotel-control">
-              <button class="seg-btn active" data-hotel="none" type="button">No Hotel</button>
-              <button class="seg-btn" data-hotel="3star" type="button">3★ Boutique</button>
-              <button class="seg-btn" data-hotel="4star" type="button">4★ Design</button>
-              <button class="seg-btn" data-hotel="5star" type="button">5★ Luxury</button>
+              <button class="seg-btn active" data-hotel="none" type="button" aria-pressed="true">No Hotel</button>
+              <button class="seg-btn" data-hotel="3star" type="button" aria-pressed="false">3★ Boutique</button>
+              <button class="seg-btn" data-hotel="4star" type="button" aria-pressed="false">4★ Design</button>
+              <button class="seg-btn" data-hotel="5star" type="button" aria-pressed="false">5★ Luxury</button>
             </div>
           </div>
 
@@ -1810,10 +1952,10 @@
           <div class="option-group">
             <span class="group-title" id="car-group-title">Car (3D)</span>
             <div class="seg-control" id="dock-car-control">
-              <button class="seg-btn active" data-car="none" type="button">No Car</button>
-              <button class="seg-btn" data-car="compact" type="button">Compact</button>
-              <button class="seg-btn" data-car="suv" type="button">SUV</button>
-              <button class="seg-btn" data-car="luxury" type="button">Luxury</button>
+              <button class="seg-btn active" data-car="none" type="button" aria-pressed="true">No Car</button>
+              <button class="seg-btn" data-car="compact" type="button" aria-pressed="false">Compact</button>
+              <button class="seg-btn" data-car="suv" type="button" aria-pressed="false">SUV</button>
+              <button class="seg-btn" data-car="luxury" type="button" aria-pressed="false">Luxury</button>
             </div>
           </div>
         </div>
@@ -1822,26 +1964,26 @@
           <div class="option-group">
             <span class="group-title">Mode</span>
             <div class="seg-control" id="dock-transport-control">
-              <button class="seg-btn active" data-transport="all" type="button">All (90)</button>
-              <button class="seg-btn" data-transport="direct" type="button">✈ Direct (60)</button>
-              <button class="seg-btn" data-transport="train" type="button">🚆 + Train ≤ 1h (30)</button>
+              <button class="seg-btn active" data-transport="all" type="button" aria-pressed="true">All (90)</button>
+              <button class="seg-btn" data-transport="direct" type="button" aria-pressed="false">✈ Direct (60)</button>
+              <button class="seg-btn" data-transport="train" type="button" aria-pressed="false">🚆 + Train ≤ 1h (30)</button>
             </div>
           </div>
 
           <div class="option-group">
             <span class="group-title">Time Slot</span>
             <div class="seg-control" id="dock-period-control">
-              <button class="seg-btn active" data-period="all" type="button">All (89)</button>
-              <button class="seg-btn" data-period="morning" type="button">Morning (40)</button>
-              <button class="seg-btn" data-period="afternoon" type="button">Afternoon (33)</button>
-              <button class="seg-btn" data-period="evening" type="button">Evening (16)</button>
+              <button class="seg-btn active" data-period="all" type="button" aria-pressed="true">All (89)</button>
+              <button class="seg-btn" data-period="morning" type="button" aria-pressed="false">Morning (40)</button>
+              <button class="seg-btn" data-period="afternoon" type="button" aria-pressed="false">Afternoon (33)</button>
+              <button class="seg-btn" data-period="evening" type="button" aria-pressed="false">Evening (16)</button>
             </div>
           </div>
 
           <div class="dock-filters">
             <div class="search-box">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <input class="input-field" id="search-input" type="search" placeholder="Search city, train hub, IATA, airline…" />
+              <input class="input-field" id="search-input" type="search" aria-label="Search destination city, train hub, airport code, or airline" placeholder="Search city, train hub, IATA, airline…" />
             </div>
             <select class="select-field" id="region-select" aria-label="Filter by region">
               <option value="all">All Regions</option>
@@ -1866,7 +2008,7 @@
     <!-- Main Destination Sections -->
     <main class="container" id="main-results">
       <div class="results-bar">
-        <div class="results-summary" id="results-summary">Loading 31 Dec 2026 direct departures…</div>
+        <div class="results-summary" id="results-summary" aria-live="polite" aria-atomic="true">Loading 31 Dec 2026 direct departures…</div>
         <button class="reset-btn" id="reset-filters-btn" type="button" style="display:none">Reset Filters</button>
       </div>
       <div id="sections-container"></div>
@@ -1884,12 +2026,12 @@
 
   <!-- Slide-Over Trip Builder Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <aside class="trip-drawer" id="trip-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-city-title">
+  <aside class="trip-drawer" id="trip-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-city-title" aria-hidden="true" inert>
     <div class="drawer-scroll" id="drawer-body"></div>
   </aside>
 
   <!-- Shortlist Comparison Modal -->
-  <div class="shortlist-modal" id="shortlist-modal" role="dialog" aria-modal="true" aria-labelledby="shortlist-modal-title">
+  <div class="shortlist-modal" id="shortlist-modal" role="dialog" aria-modal="true" aria-labelledby="shortlist-modal-title" aria-hidden="true" inert>
     <div class="shortlist-panel">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
         <div>
@@ -2448,9 +2590,9 @@
     }
 
     function periodColor(period) {
-      if (period === "morning") return "#f5b278";
-      if (period === "afternoon") return "#6ed3e8";
-      return "#e6b86a";
+      if (period === "morning") return "#F2A365";
+      if (period === "afternoon") return "#58C4DD";
+      return "#E4B45E";
     }
 
     const railSpurElements = new Map();
@@ -2523,6 +2665,9 @@
         // Node group
         const nodeG = document.createElementNS("http://www.w3.org/2000/svg", "g");
         nodeG.setAttribute("class", "airport-node");
+        nodeG.setAttribute("tabindex", "0");
+        nodeG.setAttribute("role", "button");
+        nodeG.setAttribute("aria-label", `${ap.city}, ${ap.country} (${iata}) — ${flightsForAp.length} direct flight${flightsForAp.length > 1 ? "s" : ""}`);
         nodeG.dataset.iata = iata;
 
         const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -2555,7 +2700,15 @@
 
         nodeG.addEventListener("mouseenter", () => setHoveredAirport(iata));
         nodeG.addEventListener("mouseleave", () => setHoveredAirport(null));
+        nodeG.addEventListener("focus", () => setHoveredAirport(iata));
+        nodeG.addEventListener("blur", () => setHoveredAirport(null));
         nodeG.addEventListener("click", () => openTripDrawer(iata));
+        nodeG.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openTripDrawer(iata);
+          }
+        });
 
         gNodes.appendChild(nodeG);
         nodeElements.set(iata, nodeG);
@@ -2574,13 +2727,16 @@
         spur.setAttribute("x2", tx.toFixed(1));
         spur.setAttribute("y2", ty.toFixed(1));
         spur.setAttribute("class", "rail-spur");
-        spur.setAttribute("stroke", "#4fd1b5");
+        spur.setAttribute("stroke", "#3EC9A7");
         spur.dataset.id = trId;
         gSpurs.appendChild(spur);
         railSpurElements.set(trId, spur);
 
         const nodeG = document.createElementNS("http://www.w3.org/2000/svg", "g");
         nodeG.setAttribute("class", "train-node");
+        nodeG.setAttribute("tabindex", "0");
+        nodeG.setAttribute("role", "button");
+        nodeG.setAttribute("aria-label", `${tr.city}, ${tr.country} — ${tr.trainMins} minute train via ${hub.city}`);
         nodeG.dataset.id = trId;
 
         const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -2593,7 +2749,7 @@
         dot.setAttribute("cx", tx.toFixed(1));
         dot.setAttribute("cy", ty.toFixed(1));
         dot.setAttribute("r", "3.1");
-        dot.setAttribute("fill", "#4fd1b5");
+        dot.setAttribute("fill", "#3EC9A7");
         dot.setAttribute("stroke", "#060b16");
         dot.setAttribute("stroke-width", "1.1");
         dot.setAttribute("class", "train-dot");
@@ -2603,7 +2759,15 @@
 
         nodeG.addEventListener("mouseenter", () => setHoveredAirport(trId));
         nodeG.addEventListener("mouseleave", () => setHoveredAirport(null));
+        nodeG.addEventListener("focus", () => setHoveredAirport(trId));
+        nodeG.addEventListener("blur", () => setHoveredAirport(null));
         nodeG.addEventListener("click", () => openTripDrawer(trId));
+        nodeG.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openTripDrawer(trId);
+          }
+        });
 
         gNodes.appendChild(nodeG);
         trainNodeElements.set(trId, nodeG);
@@ -2612,7 +2776,7 @@
       // Malta origin beacon
       gOrigin.innerHTML = `
         <circle class="mla-pulse" cx="${mx}" cy="${my}" r="7" style="transform-origin:${mx}px ${my}px"></circle>
-        <circle cx="${mx}" cy="${my}" r="6" fill="#e6b86a" stroke="#060b16" stroke-width="1.6" filter="url(#glowGold)"></circle>
+        <circle cx="${mx}" cy="${my}" r="6" fill="#E4B45E" stroke="#060b16" stroke-width="1.6" filter="url(#glowGold)"></circle>
         <text x="${mx + 9}" y="${my + 4}" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" fill="#f7d794">MLA · MALTA</text>
       `;
 
@@ -2667,16 +2831,16 @@
       tooltip.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
           <strong style="font-family:var(--font-display);font-size:1.15rem;color:#fff">${dest.city}</strong>
-          <span style="font-family:var(--font-mono);font-size:11px;color:${dest.isTrain ? "#7ee8d2" : "var(--gold-bright)"}">${dest.isTrain ? `🚆 ${dest.hubIata}+${dest.trainMins}m` : dest.id}</span>
+          <span style="font-family:var(--font-mono);font-size:12px;color:${dest.isTrain ? "#8EF0D6" : "var(--gold-bright)"}">${dest.isTrain ? `🚆 ${dest.hubIata}+${dest.trainMins}m` : dest.id}</span>
         </div>
-        <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:6px">${dest.country} · ${formatDuration(totalMins)} total · ${haversineKm(MLA.lat, MLA.lon, dest.lat, dest.lon)} km</div>
-        ${dest.isTrain ? `<div style="font-size:11.5px;color:#7ee8d2;margin-bottom:5px;">Via ${AIRPORTS[dest.hubIata].city} · ${dest.operator}</div>` : ""}
-        <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink);margin-bottom:6px">
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:6px">${dest.country} · ${formatDuration(totalMins)} total · ${haversineKm(MLA.lat, MLA.lon, dest.lat, dest.lon)} km</div>
+        ${dest.isTrain ? `<div style="font-size:12px;color:#8EF0D6;margin-bottom:5px;">Via ${AIRPORTS[dest.hubIata].city} · ${dest.operator}</div>` : ""}
+        <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink);margin-bottom:6px">
           ${list.map(f => `${f.time} (${f.code})`).join(" · ")}
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid rgba(255,255,255,0.1);font-size:11.5px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:6px;border-top:1px solid rgba(255,255,255,0.1);font-size:12px;">
           <span style="color:var(--ink-soft)">${stay.nights === 0 ? "One-way from" : `${stay.nights}N est. from`}</span>
-          <strong style="font-family:var(--font-mono);color:var(--gold-bright)">€${est.total}</strong>
+          <strong style="font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--gold-bright)">€${est.total}</strong>
         </div>
       `;
       tooltip.classList.add("visible");
@@ -2903,7 +3067,7 @@
       if (state.car !== "none") addonBits.push(`${state.carDays}D ${state.car}`);
 
       return `
-        <article class="dest-card" data-iata="${destId}" style="animation-delay:${Math.min(idx * 20, 260)}ms">
+        <article class="dest-card" data-iata="${destId}" data-train="${dest.isTrain ? "true" : "false"}" tabindex="0" aria-label="Plan trip to ${dest.city}, ${dest.country}" style="animation-delay:${Math.min(idx * 20, 260)}ms">
           <div class="card-media">
             ${skylineSVG(dest.archetype, destId)}
             ${artImageTag(destId, `${dest.city}, ${dest.country}`)}
@@ -2912,7 +3076,7 @@
               ${dest.isTrain
                 ? `<span class="train-pill">🚆 ${dest.hubIata} + ${dest.trainMins}m train</span>`
                 : `<span class="iata-tag">${destId} · ${periodFlights.length} flight${periodFlights.length > 1 ? "s" : ""}</span>`}
-              <button class="save-star-btn ${isSaved ? "saved" : ""}" data-save="${destId}" type="button" title="${isSaved ? "Remove from shortlist" : "Save to shortlist"}" aria-label="Save ${dest.city}">★</button>
+              <button class="save-star-btn ${isSaved ? "saved" : ""}" data-save="${destId}" type="button" title="${isSaved ? "Remove from shortlist" : "Save to shortlist"}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? `Remove ${dest.city} from shortlist` : `Save ${dest.city} to shortlist`}">★</button>
             </div>
             <div class="card-title-overlay">
               <div>
@@ -2924,7 +3088,7 @@
           </div>
 
           <div class="card-body">
-            ${dest.isTrain ? `<div class="card-special-banner" style="background:rgba(79,209,181,0.12);border-color:rgba(79,209,181,0.34);color:#7ee8d2;">🚆 ${dest.operator} · ~€${dest.trainFare}/way</div>` : ""}
+            ${dest.isTrain ? `<div class="card-special-banner" style="background:rgba(62,201,167,0.12);border-color:rgba(62,201,167,0.36);color:#8EF0D6;">🚆 ${dest.operator} · ~€${dest.trainFare}/way</div>` : ""}
             ${specialNote ? `<div class="card-special-banner">✦ ${specialNote}</div>` : ""}
             <div class="flight-chips-list">
               ${periodFlights.map(f => {
@@ -3049,6 +3213,8 @@
         const destId = card.dataset.iata;
         card.addEventListener("mouseenter", () => setHoveredAirport(destId));
         card.addEventListener("mouseleave", () => setHoveredAirport(null));
+        card.addEventListener("focus", () => setHoveredAirport(destId));
+        card.addEventListener("blur", () => setHoveredAirport(null));
         card.addEventListener("click", (e) => {
           const saveBtn = e.target.closest("[data-save]");
           if (saveBtn) {
@@ -3058,28 +3224,49 @@
           }
           openTripDrawer(destId);
         });
+        card.addEventListener("keydown", (e) => {
+          if (e.target === card && (e.key === "Enter" || e.key === " ")) {
+            e.preventDefault();
+            openTripDrawer(destId);
+          }
+        });
       });
     }
 
     // =========================================================================
     // 7. SLIDE-OVER TRIP BUILDER DRAWER
     // =========================================================================
+    let lastFocusedEl = null;
+
     function openTripDrawer(destId) {
       const dest = getDestination(destId);
       if (!dest) return;
+      if (!state.drawerIata) lastFocusedEl = document.activeElement;
       state.drawerIata = destId;
       const flightsForAp = getMatchingFlightsForDestination(destId);
       const allFlights = FLIGHTS.filter(f => f.iata === dest.hubIata);
       state.drawerFlightId = (flightsForAp[0] || allFlights[0]).id;
       renderDrawer();
+      const drawer = document.getElementById("trip-drawer");
+      drawer.removeAttribute("inert");
+      drawer.setAttribute("aria-hidden", "false");
       document.getElementById("drawer-backdrop").classList.add("open");
-      document.getElementById("trip-drawer").classList.add("open");
+      drawer.classList.add("open");
+      document.getElementById("drawer-close-btn")?.focus({ preventScroll: true });
     }
 
-    function closeTripDrawer() {
+    function closeTripDrawer(restoreFocus = true) {
+      const drawer = document.getElementById("trip-drawer");
+      const wasOpen = drawer.classList.contains("open");
       document.getElementById("drawer-backdrop").classList.remove("open");
-      document.getElementById("trip-drawer").classList.remove("open");
+      drawer.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      drawer.setAttribute("inert", "");
       state.drawerIata = null;
+      if (wasOpen && restoreFocus && lastFocusedEl && document.contains(lastFocusedEl)) {
+        lastFocusedEl.focus({ preventScroll: true });
+        lastFocusedEl = null;
+      }
     }
 
     function renderDrawer() {
@@ -3107,12 +3294,12 @@
           <div class="drawer-hero-info">
             <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;">
               <div>
-                <div style="font-family:var(--font-mono);font-size:11px;color:${dest.isTrain ? "#7ee8d2" : "var(--gold-bright)"};margin-bottom:4px;">${dest.isTrain ? `🚆 MLA → ${dest.hubIata} + ${dest.trainMins}m Train` : `${destId} · ${dest.airport}`}</div>
+                <div style="display:inline-block;padding:3px 8px;border-radius:6px;background:rgba(11,16,27,0.78);border:1px solid rgba(255,255,255,0.12);font-family:var(--font-mono);font-size:12px;color:${dest.isTrain ? "#8EF0D6" : "var(--gold-bright)"};margin-bottom:6px;">${dest.isTrain ? `🚆 MLA → ${dest.hubIata} + ${dest.trainMins}m Train` : `${destId} · ${dest.airport}`}</div>
                 <h2 id="drawer-city-title" style="font-family:var(--font-display);font-size:2.2rem;line-height:1;font-weight:600;color:#fff;">${dest.city}, ${dest.country}</h2>
               </div>
-              <button class="save-star-btn ${isSaved ? "saved" : ""}" id="drawer-save-btn" type="button" title="Save to shortlist">★</button>
+              <button class="save-star-btn ${isSaved ? "saved" : ""}" id="drawer-save-btn" type="button" title="${isSaved ? "Remove from shortlist" : "Save to shortlist"}" aria-pressed="${isSaved ? "true" : "false"}" aria-label="${isSaved ? `Remove ${dest.city} from shortlist` : `Save ${dest.city} to shortlist`}">★</button>
             </div>
-            <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:8px;">
+            <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink-muted);margin-top:8px;">
               ${distKm} km ${bearing} of Malta · Flight ${formatDuration(selectedFlight.dur)}${dest.isTrain ? ` + ${dest.trainMins}m Rail (${formatDuration(selectedFlight.dur + dest.trainMins)} total)` : ""}
             </div>
           </div>
@@ -3128,7 +3315,7 @@
             <div class="rail-drawer-box">
               <strong>🚆 Connecting Rail Segment (≤ 1h)</strong>
               <div>${hub.city} (${dest.hubIata}) → ${dest.city} in <strong>${dest.trainMins} min</strong> via <strong>${dest.operator}</strong>.</div>
-              <div style="margin-top:4px;font-size:11.5px;color:var(--ink-soft);">${dest.directFromAirport ? "Direct airport rail station at terminal." : `Short metro/shuttle from ${dest.hubIata} to central station.`} Est. €${dest.trainFare} each way${stay.legMult === 2 ? ` (€${est.trainCost} return)` : ""}.</div>
+              <div style="margin-top:4px;font-size:12px;color:var(--ink-soft);">${dest.directFromAirport ? "Direct airport rail station at terminal." : `Short metro/shuttle from ${dest.hubIata} to central station.`} Est. €${dest.trainFare} each way${stay.legMult === 2 ? ` (€${est.trainCost} return)` : ""}.</div>
             </div>
           ` : ""}
 
@@ -3144,17 +3331,17 @@
                 const arr = computeArrivalTime(f.time, f.dur, dest.tzOffset);
                 const sel = f.id === selectedFlight.id;
                 return `
-                  <div class="flight-radio-item ${sel ? "selected" : ""}" data-select-flight="${f.id}">
+                  <button class="flight-radio-item ${sel ? "selected" : ""}" data-select-flight="${f.id}" type="button" aria-pressed="${sel ? "true" : "false"}">
                     <div>
                       <div style="display:flex;align-items:center;gap:8px;">
-                        <span style="font-family:var(--font-mono);font-weight:600;font-size:13.5px;color:#fff">${f.time} → ${arr}</span>
+                        <span style="font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-weight:600;font-size:13.5px;color:#fff">${f.time} → ${arr}</span>
                         <span class="flight-code">${f.code}</span>
-                        <span style="font-size:11px;color:var(--ink-soft);text-transform:capitalize">${f.period}</span>
+                        <span style="font-size:12px;color:var(--ink-soft);text-transform:capitalize">${f.period}</span>
                       </div>
                       <div style="font-size:12px;color:var(--ink-muted);margin-top:2px;">${fal.name}${f.note ? ` · ${f.note}` : ""}</div>
                     </div>
-                    <div style="font-family:var(--font-mono);font-size:13px;font-weight:600;color:var(--gold-bright);">€${getFlightCost(f)}</div>
-                  </div>
+                    <div style="font-family:var(--font-mono);font-variant-numeric:tabular-nums;font-size:13px;font-weight:600;color:var(--gold-bright);">€${getFlightCost(f)}</div>
+                  </button>
                 `;
               }).join("")}
             </div>
@@ -3172,14 +3359,14 @@
                 { id: "cabin10", label: "10kg Cabin", sub: "55×40×20 cm", fee: al.cabin10Fee * stay.legMult },
                 { id: "checked20", label: "Check-in 20kg", sub: "Hold luggage", fee: al.checked20Fee * stay.legMult }
               ].map(b => `
-                <button class="bag-option-card ${state.bag === b.id ? "selected" : ""}" data-drawer-bag="${b.id}" type="button">
+                <button class="bag-option-card ${state.bag === b.id ? "selected" : ""}" data-drawer-bag="${b.id}" type="button" aria-pressed="${state.bag === b.id ? "true" : "false"}">
                   <strong style="font-size:12.5px;color:var(--ink)">${b.label}</strong>
-                  <span style="font-size:11px;color:var(--ink-soft)">${b.sub}</span>
+                  <span style="font-size:12px;color:var(--ink-soft)">${b.sub}</span>
                   <span style="font-family:var(--font-mono);font-size:12px;color:var(--gold-bright)">${b.fee === 0 ? "Included" : `+€${b.fee}`}</span>
                 </button>
               `).join("")}
             </div>
-            <div style="font-size:11.5px;color:var(--ink-soft);margin-top:7px;">${al.policy}</div>
+            <div style="font-size:12px;color:var(--ink-soft);margin-top:7px;">${al.policy}</div>
           </div>
 
           <!-- Hotel -->
@@ -3187,9 +3374,9 @@
             <div class="drawer-section-title">
               <span>3. Hotel Stay (Check-in 31 Dec)</span>
               <span class="stepper">
-                <button type="button" id="nights-minus" aria-label="Decrease nights">−</button>
-                <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink)">${state.nights === 0 ? "0N (1-Way)" : `${state.nights}N`}</span>
-                <button type="button" id="nights-plus" aria-label="Increase nights">+</button>
+                <button type="button" id="nights-minus" aria-label="Decrease nights" ${state.nights <= 0 ? "disabled" : ""}>−</button>
+                <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink)">${state.nights === 0 ? "0N (1-Way)" : `${state.nights}N`}</span>
+                <button type="button" id="nights-plus" aria-label="Increase nights" ${state.nights >= 7 ? "disabled" : ""}>+</button>
               </span>
             </div>
             <div class="option-grid-4">
@@ -3199,9 +3386,9 @@
                 { id: "4star", label: "4★ Design" },
                 { id: "5star", label: "5★ Luxury" }
               ].map(h => `
-                <button class="tier-btn ${state.hotel === h.id ? "selected" : ""}" data-drawer-hotel="${h.id}" type="button">
+                <button class="tier-btn ${state.hotel === h.id ? "selected" : ""}" data-drawer-hotel="${h.id}" type="button" aria-pressed="${state.hotel === h.id ? "true" : "false"}">
                   <div>${h.label}</div>
-                  <div style="font-family:var(--font-mono);font-size:10.5px;margin-top:2px;">${h.id === "none" ? "€0" : `€${Math.round(dest.hotelBase * HOTEL_MULT[h.id])}/nt`}</div>
+                  <div style="font-family:var(--font-mono);font-size:12px;margin-top:2px;">${h.id === "none" ? "€0" : `€${Math.round(dest.hotelBase * HOTEL_MULT[h.id])}/nt`}</div>
                 </button>
               `).join("")}
             </div>
@@ -3212,9 +3399,9 @@
             <div class="drawer-section-title">
               <span>4. Airport Car Rental (${dest.hubIata})</span>
               <span class="stepper">
-                <button type="button" id="days-minus" aria-label="Decrease car days">−</button>
-                <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink)">${state.carDays}D</span>
-                <button type="button" id="days-plus" aria-label="Increase car days">+</button>
+                <button type="button" id="days-minus" aria-label="Decrease car days" ${state.carDays <= 1 ? "disabled" : ""}>−</button>
+                <span style="font-family:var(--font-mono);font-size:12px;color:var(--ink)">${state.carDays}D</span>
+                <button type="button" id="days-plus" aria-label="Increase car days" ${state.carDays >= 7 ? "disabled" : ""}>+</button>
               </span>
             </div>
             <div class="option-grid-4">
@@ -3224,9 +3411,9 @@
                 { id: "suv", label: "SUV" },
                 { id: "luxury", label: "Luxury" }
               ].map(c => `
-                <button class="tier-btn ${state.car === c.id ? "selected" : ""}" data-drawer-car="${c.id}" type="button">
+                <button class="tier-btn ${state.car === c.id ? "selected" : ""}" data-drawer-car="${c.id}" type="button" aria-pressed="${state.car === c.id ? "true" : "false"}">
                   <div>${c.label}</div>
-                  <div style="font-family:var(--font-mono);font-size:10.5px;margin-top:2px;">${c.id === "none" ? "€0" : `€${Math.round(dest.carBase * CAR_MULT[c.id])}/d`}</div>
+                  <div style="font-family:var(--font-mono);font-size:12px;margin-top:2px;">${c.id === "none" ? "€0" : `€${Math.round(dest.carBase * CAR_MULT[c.id])}/d`}</div>
                 </button>
               `).join("")}
             </div>
@@ -3236,7 +3423,7 @@
           <div class="cost-breakdown">
             <div class="cost-row"><span>${stay.nights === 0 ? "One-Way" : `${stay.nights}N Round-Trip`} Flight (${selectedFlight.code} · ${al.name})</span><span>€${est.baseFlight}</span></div>
             <div class="cost-row"><span>Luggage (${state.bag === "personal" ? "Personal Bag" : state.bag === "cabin10" ? "10kg Cabin" : "Check-in 20kg"}${stay.legMult === 2 && est.bagFee > 0 ? " ×2" : ""})</span><span>${est.bagFee === 0 ? "€0 (Incl.)" : `€${est.bagFee}`}</span></div>
-            ${dest.isTrain ? `<div class="cost-row" style="color:#7ee8d2;"><span>Rail (${dest.hubIata} ↔ ${dest.city} · ${dest.trainMins}m${stay.legMult === 2 ? " ×2" : ""})</span><span>€${est.trainCost}</span></div>` : ""}
+            ${dest.isTrain ? `<div class="cost-row" style="color:#8EF0D6;"><span>Rail (${dest.hubIata} ↔ ${dest.city} · ${dest.trainMins}m${stay.legMult === 2 ? " ×2" : ""})</span><span>€${est.trainCost}</span></div>` : ""}
             <div class="cost-row"><span>Hotel (${state.hotel === "none" || state.nights === 0 ? "None" : `${state.nights} nights · 31 Dec → ${checkout}`})</span><span>€${est.hotelCost}</span></div>
             <div class="cost-row"><span>Car Rental (${state.car === "none" ? "None" : `${state.carDays} days · ${state.car}`})</span><span>€${est.carCost}</span></div>
             <div class="cost-row total"><span>Estimated Trip Total</span><span>€${est.total}</span></div>
@@ -3245,7 +3432,7 @@
           <!-- Deep Links -->
           <div class="booking-links">
             <a class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="https://www.google.com/travel/flights?q=${encodeURIComponent(state.nights === 0 ? `Nonstop flights from MLA to ${dest.hubIata} on 2026-12-31` : `Flights from MLA to ${dest.hubIata} on 2026-12-31 returning ${checkout}`)}">✈ Check Flight</a>
-            ${dest.isTrain ? `<a class="ext-link-btn" style="border-color:rgba(79,209,181,0.45);color:#7ee8d2;" target="_blank" rel="noopener noreferrer" href="https://www.thetrainline.com/en/train-times/${encodeURIComponent(hub.city.toLowerCase().replace(/\s+/g, "-"))}-to-${encodeURIComponent(dest.city.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}">🚆 Train Tickets</a>` : ""}
+            ${dest.isTrain ? `<a class="ext-link-btn" style="border-color:rgba(62,201,167,0.45);color:#8EF0D6;" target="_blank" rel="noopener noreferrer" href="https://www.thetrainline.com/en/train-times/${encodeURIComponent(hub.city.toLowerCase().replace(/\s+/g, "-"))}-to-${encodeURIComponent(dest.city.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}">🚆 Train Tickets</a>` : ""}
             <a class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="https://www.booking.com/searchresults.html?ss=${encodeURIComponent(dest.city)}&checkin=2026-12-31&checkout=${checkout}">🏨 Hotels (${Math.max(1, state.nights)}N)</a>
             <a class="ext-link-btn" target="_blank" rel="noopener noreferrer" href="https://www.kayak.com/cars/${dest.hubIata}/2026-12-31/${checkout}">🚗 Car Rental</a>
           </div>
@@ -3335,7 +3522,22 @@
       renderSections();
     }
 
+    function closeShortlistModal(restoreFocus = true) {
+      const modal = document.getElementById("shortlist-modal");
+      const wasOpen = modal.classList.contains("open");
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      modal.setAttribute("inert", "");
+      if (wasOpen && restoreFocus && lastFocusedEl && document.contains(lastFocusedEl)) {
+        lastFocusedEl.focus({ preventScroll: true });
+        lastFocusedEl = null;
+      }
+    }
+
     function openShortlistModal() {
+      const modal = document.getElementById("shortlist-modal");
+      const wasOpen = modal.classList.contains("open");
+      if (!wasOpen) lastFocusedEl = document.activeElement;
       const grid = document.getElementById("shortlist-grid");
       if (!state.shortlist.length) {
         grid.innerHTML = `<p style="color:var(--ink-muted);grid-column:1/-1;padding:24px 0;">No destinations saved yet. Click the ★ icon on any destination card to compare options side-by-side.</p>`;
@@ -3353,11 +3555,11 @@
                 <span class="flight-code">${dest.isTrain ? `🚆 ${dest.hubIata}+${dest.trainMins}m` : destId}</span>
               </div>
               <div style="font-size:12px;color:var(--ink-muted)">${dest.country} · ${formatDuration(apFlights[0].dur + dest.trainMins)} total · ${apFlights.length} flight${apFlights.length > 1 ? "s" : ""}</div>
-              ${dest.isTrain ? `<div style="font-size:12px;color:#7ee8d2">${dest.operator} (~€${dest.trainFare}/way)</div>` : ""}
-              <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink)">${apFlights.map(f => `${f.time} ${f.code}`).join(" · ")}</div>
+              ${dest.isTrain ? `<div style="font-size:12px;color:#8EF0D6">${dest.operator} (~€${dest.trainFare}/way)</div>` : ""}
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--ink)">${apFlights.map(f => `${f.time} ${f.code}`).join(" · ")}</div>
               <div style="font-size:12px;color:var(--ink-soft)">${dest.nyeTip}</div>
               <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border-soft);display:flex;justify-content:space-between;align-items:center;">
-                <strong style="font-family:var(--font-mono);font-size:1.1rem;color:var(--gold-bright)">€${est.total} <span style="font-size:11px;color:var(--ink-soft);font-weight:400;">(${stay.nights === 0 ? "1-way" : `${stay.nights}N`})</span></strong>
+                <strong style="font-family:var(--font-mono);font-size:1.1rem;color:var(--gold-bright)">€${est.total} <span style="font-size:12px;color:var(--ink-soft);font-weight:400;">(${stay.nights === 0 ? "1-way" : `${stay.nights}N`})</span></strong>
                 <div style="display:flex;gap:6px;">
                   <button class="reset-btn" data-open-from-shortlist="${destId}" type="button">Plan</button>
                   <button class="reset-btn" data-remove-shortlist="${destId}" type="button">✕</button>
@@ -3369,7 +3571,7 @@
 
         grid.querySelectorAll("[data-open-from-shortlist]").forEach(btn => {
           btn.addEventListener("click", () => {
-            document.getElementById("shortlist-modal").classList.remove("open");
+            closeShortlistModal(false);
             openTripDrawer(btn.dataset.openFromShortlist);
           });
         });
@@ -3380,13 +3582,18 @@
           });
         });
       }
-      document.getElementById("shortlist-modal").classList.add("open");
+      modal.removeAttribute("inert");
+      modal.setAttribute("aria-hidden", "false");
+      modal.classList.add("open");
+      if (!wasOpen) document.getElementById("close-shortlist-btn")?.focus({ preventScroll: true });
     }
 
     function syncStayUI() {
       const stay = getStayConfig();
       document.querySelectorAll("#dock-stay-control .seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.stay === state.stayMode);
+        const active = btn.dataset.stay === state.stayMode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
       document.getElementById("stay-dates-badge").textContent = stay.badge;
       document.getElementById("hotel-group-title").textContent = state.nights === 0 ? "Hotel (0N)" : `Hotel (${state.nights}N)`;
@@ -3413,16 +3620,29 @@
     function setTransportOption(mode) {
       state.transport = mode;
       document.querySelectorAll("#dock-transport-control .seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.transport === mode);
+        const active = btn.dataset.transport === mode;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
-      document.getElementById("hero-train-chip")?.classList.toggle("active", mode === "train");
+      const trainChip = document.getElementById("hero-train-chip");
+      if (trainChip) {
+        trainChip.classList.toggle("active", mode === "train");
+        trainChip.setAttribute("aria-pressed", String(mode === "train"));
+      }
       renderSections();
     }
 
     function setPeriod(period) {
       state.period = period;
-      document.querySelectorAll(".sky-btn, #dock-period-control .seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.period === period);
+      document.querySelectorAll(".sky-btn").forEach(btn => {
+        const active = btn.dataset.period === period;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      document.querySelectorAll("#dock-period-control .seg-btn").forEach(btn => {
+        const active = btn.dataset.period === period;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
       renderSections();
     }
@@ -3430,7 +3650,9 @@
     function setBagOption(bag) {
       state.bag = bag;
       document.querySelectorAll("#dock-bag-control .seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.bag === bag);
+        const active = btn.dataset.bag === bag;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
       renderSections();
     }
@@ -3441,7 +3663,9 @@
         syncCustomNights(3);
       }
       document.querySelectorAll("#dock-hotel-control .seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.hotel === hotel);
+        const active = btn.dataset.hotel === hotel;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
       renderSections();
     }
@@ -3449,7 +3673,9 @@
     function setCarOption(car) {
       state.car = car;
       document.querySelectorAll("#dock-car-control .seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.car === car);
+        const active = btn.dataset.car === car;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
       renderSections();
     }
@@ -3464,9 +3690,14 @@
       document.getElementById("search-input").value = "";
       document.getElementById("region-select").value = "all";
       document.getElementById("sort-select").value = "time";
-      document.querySelectorAll(".curated-chip").forEach(c => c.classList.remove("active"));
+      document.querySelectorAll(".curated-chip").forEach(c => {
+        c.classList.remove("active");
+        c.setAttribute("aria-pressed", "false");
+      });
       document.querySelectorAll("#dock-transport-control .seg-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.transport === "all");
+        const active = btn.dataset.transport === "all";
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-pressed", String(active));
       });
       setPeriod("all");
     }
@@ -3525,7 +3756,11 @@
         chip.addEventListener("click", () => {
           const p = chip.dataset.preset;
           state.preset = state.preset === p ? null : p;
-          document.querySelectorAll(".curated-chip[data-preset]").forEach(c => c.classList.toggle("active", c.dataset.preset === state.preset));
+          document.querySelectorAll(".curated-chip[data-preset]").forEach(c => {
+            const active = c.dataset.preset === state.preset;
+            c.classList.toggle("active", active);
+            c.setAttribute("aria-pressed", String(active));
+          });
           if (state.preset === "nye3n") {
             setStayMode("3n");
             setBagOption("cabin10");
@@ -3559,6 +3794,7 @@
       document.getElementById("toggle-arcs-anim").addEventListener("click", (e) => {
         state.animateArcs = !state.animateArcs;
         e.currentTarget.classList.toggle("active", state.animateArcs);
+        e.currentTarget.setAttribute("aria-pressed", String(state.animateArcs));
       });
       document.getElementById("spotlight-random").addEventListener("click", () => {
         const visibleIds = getAllDestinationIds().filter(id => getMatchingFlightsForDestination(id).length > 0);
@@ -3569,11 +3805,9 @@
       });
 
       // Drawer & Modal events
-      document.getElementById("drawer-backdrop").addEventListener("click", closeTripDrawer);
+      document.getElementById("drawer-backdrop").addEventListener("click", () => closeTripDrawer(true));
       document.getElementById("open-shortlist-btn").addEventListener("click", openShortlistModal);
-      document.getElementById("close-shortlist-btn").addEventListener("click", () => {
-        document.getElementById("shortlist-modal").classList.remove("open");
-      });
+      document.getElementById("close-shortlist-btn").addEventListener("click", () => closeShortlistModal(true));
       document.getElementById("clear-shortlist-btn").addEventListener("click", () => {
         state.shortlist = [];
         saveShortlist();
@@ -3581,12 +3815,12 @@
         renderSections();
       });
       document.getElementById("shortlist-modal").addEventListener("click", (e) => {
-        if (e.target.id === "shortlist-modal") e.currentTarget.classList.remove("open");
+        if (e.target.id === "shortlist-modal") closeShortlistModal(true);
       });
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
-          closeTripDrawer();
-          document.getElementById("shortlist-modal").classList.remove("open");
+          if (document.getElementById("trip-drawer").classList.contains("open")) closeTripDrawer(true);
+          if (document.getElementById("shortlist-modal").classList.contains("open")) closeShortlistModal(true);
         }
       });
 
