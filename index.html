@@ -437,6 +437,22 @@
     }
 
     /* Interactive Map Stage */
+    .map-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 84;
+      background: rgba(5, 8, 17, 0.8);
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .map-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
     .map-card {
       position: relative;
       border-radius: var(--radius-lg);
@@ -444,6 +460,51 @@
       background: var(--surface);
       box-shadow: var(--shadow-card);
       overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .map-card.map-expanded {
+      position: fixed;
+      inset: 14px;
+      z-index: 85;
+      display: flex !important;
+      flex-direction: column;
+      margin: 0;
+      width: auto;
+      height: auto;
+      max-width: none;
+      border-color: rgba(228, 180, 94, 0.36);
+      background: #0c1222;
+      box-shadow: 0 28px 90px rgba(0, 0, 0, 0.78);
+      cursor: default;
+    }
+
+    .map-expanded-only {
+      display: none !important;
+    }
+
+    .map-card.map-expanded .map-expanded-only {
+      display: inline-flex !important;
+    }
+
+    .map-card.map-expanded #expand-map-btn {
+      display: none !important;
+    }
+
+    .map-pill.map-close-btn {
+      border-color: rgba(228, 180, 94, 0.5);
+      background: rgba(228, 180, 94, 0.16);
+      color: var(--gold-bright);
+    }
+
+    .map-pill.map-close-btn:hover {
+      background: rgba(228, 180, 94, 0.24);
+      border-color: var(--gold);
+    }
+
+    .map-card.map-expanded .map-toolbar,
+    .map-card.map-expanded .map-legend {
+      flex-shrink: 0;
     }
 
     .map-toolbar {
@@ -525,6 +586,20 @@
       user-select: none;
     }
 
+    .map-card.map-expanded #flight-map {
+      flex: 1 1 auto;
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      aspect-ratio: auto;
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .map-card.map-expanded.is-panning #flight-map {
+      cursor: grabbing;
+    }
+
     .map-land {
       fill: #1A253B;
       stroke: rgba(228, 180, 94, 0.28);
@@ -588,12 +663,36 @@
       fill: #ffffff;
     }
 
+    .map-card.map-expanded .airport-dot {
+      r: 5.2;
+    }
+
+    .map-card.map-expanded .airport-node:hover .airport-dot,
+    .map-card.map-expanded .airport-node.highlighted .airport-dot {
+      r: 7.4;
+      fill: #ffffff;
+    }
+
     .airport-label {
       font-family: var(--font-mono);
       font-size: 9.5px;
       fill: rgba(244, 239, 236, 0.78);
       pointer-events: none;
       transition: fill 0.18s ease, opacity 0.18s ease;
+    }
+
+    .map-card.map-expanded .airport-label {
+      font-size: 11px;
+    }
+
+    .map-card.map-expanded .train-dot {
+      r: 4.4;
+    }
+
+    .map-card.map-expanded .train-node:hover .train-dot,
+    .map-card.map-expanded .train-node.highlighted .train-dot {
+      r: 6.6;
+      fill: #ffffff;
     }
 
     .airport-node:hover .airport-label,
@@ -1653,9 +1752,6 @@
       .map-card {
         display: none;
       }
-      .map-card.mobile-open {
-        display: block;
-      }
       .mobile-controls-bar {
         display: flex;
         align-items: center;
@@ -1771,8 +1867,41 @@
         min-width: 0;
         width: 100%;
       }
-      .seg-btn, .map-pill, .reset-btn, .btn-shortlist, .mobile-action-btn, .input-field, .select-field, .ext-link-btn {
+      .seg-btn, .reset-btn, .btn-shortlist, .mobile-action-btn, .input-field, .select-field, .ext-link-btn {
         min-height: 44px;
+      }
+      .map-card.map-expanded {
+        inset: 6px;
+        border-radius: var(--radius-md);
+      }
+      .map-card.map-expanded .map-toolbar {
+        padding: 8px 10px;
+        gap: 6px;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+      }
+      .map-card.map-expanded .map-toolbar-group {
+        gap: 5px;
+      }
+      .map-card.map-expanded .map-pill {
+        min-height: 36px;
+        padding: 5px 9px;
+        font-size: 0.72rem;
+      }
+      .map-card.map-expanded #spotlight-random {
+        font-size: 0;
+      }
+      .map-card.map-expanded #spotlight-random::before {
+        content: "🎲";
+        font-size: 0.85rem;
+      }
+      .map-card.map-expanded #map-active-count {
+        display: none;
+      }
+      .map-card.map-expanded .map-legend {
+        padding: 8px 10px;
+        gap: 10px;
+        font-size: 0.68rem;
       }
       .save-star-btn, .drawer-close {
         width: 44px;
@@ -1858,11 +1987,16 @@
         <div class="map-card" id="hero-map-card">
           <div class="map-toolbar">
             <div class="map-toolbar-group">
-              <button class="map-pill active" id="toggle-arcs-anim" type="button" aria-pressed="true">✦ Live Flight Arcs</button>
-              <button class="map-pill" id="spotlight-random" type="button">🎲 Spotlight Destination</button>
+              <button class="map-pill active" id="toggle-arcs-anim" type="button" aria-pressed="true">✦ Arcs</button>
+              <button class="map-pill" id="spotlight-random" type="button" title="Jump to a destination">🎲 Spotlight</button>
+              <button class="map-pill map-expanded-only" id="map-zoom-in" type="button" aria-label="Zoom in map">＋</button>
+              <button class="map-pill map-expanded-only" id="map-zoom-out" type="button" aria-label="Zoom out map">－</button>
+              <button class="map-pill map-expanded-only" id="map-zoom-reset" type="button">Reset</button>
             </div>
             <div class="map-toolbar-group">
               <span class="map-pill" style="cursor:default" id="map-active-count">Showing 60 airports</span>
+              <button class="map-pill" id="expand-map-btn" type="button" aria-expanded="false">⤢ Expand</button>
+              <button class="map-pill map-close-btn map-expanded-only" id="close-map-btn" type="button" aria-label="Close map">✕ Close</button>
             </div>
           </div>
 
@@ -1899,7 +2033,7 @@
             <span class="legend-item"><span class="legend-swatch" style="background:#58C4DD"></span>Afternoon</span>
             <span class="legend-item"><span class="legend-swatch" style="background:#E4B45E"></span>Evening</span>
             <span class="legend-item"><span class="legend-swatch" style="background:#3EC9A7"></span>Train ≤1h</span>
-            <span class="legend-item" style="color:var(--ink-soft)">Click any pin to plan trip</span>
+            <span class="legend-item" id="map-hint-text" style="color:var(--ink-soft)">Tap map to enlarge · Tap pin to open</span>
           </div>
         </div>
       </div>
@@ -2002,6 +2136,8 @@
       </div>
     </footer>
   </div>
+
+  <div class="map-backdrop" id="map-backdrop"></div>
 
   <!-- Slide-Over Trip Builder Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop"></div>
@@ -2637,7 +2773,7 @@
         const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         hit.setAttribute("cx", arc.x2);
         hit.setAttribute("cy", arc.y2);
-        hit.setAttribute("r", "10");
+        hit.setAttribute("r", "13");
         hit.setAttribute("fill", "transparent");
 
         const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -2666,7 +2802,10 @@
         nodeG.addEventListener("mouseleave", () => setHoveredAirport(null));
         nodeG.addEventListener("focus", () => setHoveredAirport(iata));
         nodeG.addEventListener("blur", () => setHoveredAirport(null));
-        nodeG.addEventListener("click", () => openTripDrawer(iata));
+        nodeG.addEventListener("click", () => {
+          if (Date.now() < suppressMapClickUntil) return;
+          openTripDrawer(iata);
+        });
         nodeG.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -2706,7 +2845,7 @@
         const hit = document.createElementNS("http://www.w3.org/2000/svg", "circle");
         hit.setAttribute("cx", tx.toFixed(1));
         hit.setAttribute("cy", ty.toFixed(1));
-        hit.setAttribute("r", "8");
+        hit.setAttribute("r", "11");
         hit.setAttribute("fill", "transparent");
 
         const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
@@ -2725,7 +2864,10 @@
         nodeG.addEventListener("mouseleave", () => setHoveredAirport(null));
         nodeG.addEventListener("focus", () => setHoveredAirport(trId));
         nodeG.addEventListener("blur", () => setHoveredAirport(null));
-        nodeG.addEventListener("click", () => openTripDrawer(trId));
+        nodeG.addEventListener("click", () => {
+          if (Date.now() < suppressMapClickUntil) return;
+          openTripDrawer(trId);
+        });
         nodeG.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
@@ -2787,9 +2929,25 @@
       const flightsForAp = getMatchingFlightsForDestination(destId);
       const list = flightsForAp.length ? flightsForAp : FLIGHTS.filter(f => f.iata === dest.hubIata);
       const est = getEstimateBreakdown(destId, list[0]);
+      if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) {
+        tooltip.classList.remove("visible");
+        return;
+      }
       const [px, py] = project(dest.lat, dest.lon);
-      tooltip.style.left = `${(px / MAP_W) * 100}%`;
-      tooltip.style.top = `${(py / MAP_H) * 100}%`;
+      const svg = document.getElementById("flight-map");
+      const card = document.getElementById("hero-map-card");
+      if (svg && card && state.mapOpen) {
+        const svgRect = svg.getBoundingClientRect();
+        const cardRect = card.getBoundingClientRect();
+        const scale = Math.min(svgRect.width / mapView.w, svgRect.height / mapView.h);
+        const offsetX = (svgRect.width - mapView.w * scale) / 2;
+        const offsetY = (svgRect.height - mapView.h * scale) / 2;
+        tooltip.style.left = `${(svgRect.left - cardRect.left) + offsetX + (px - mapView.x) * scale}px`;
+        tooltip.style.top = `${(svgRect.top - cardRect.top) + offsetY + (py - mapView.y) * scale}px`;
+      } else {
+        tooltip.style.left = `${(px / MAP_W) * 100}%`;
+        tooltip.style.top = `${(py / MAP_H) * 100}%`;
+      }
       const stay = getStayConfig();
       const totalMins = list[0].dur + dest.trainMins;
       tooltip.innerHTML = `
@@ -3162,7 +3320,16 @@
     function openTripDrawer(destId) {
       const dest = getDestination(destId);
       if (!dest) return;
-      if (!state.drawerIata) lastFocusedEl = document.activeElement;
+      if (state.mapOpen) {
+        const toggleBtn = document.getElementById("toggle-map-btn");
+        const returnEl = (toggleBtn && toggleBtn.offsetParent !== null)
+          ? toggleBtn
+          : document.getElementById("expand-map-btn");
+        lastFocusedEl = returnEl || document.activeElement;
+        closeMapOverlay(false);
+      } else if (!state.drawerIata) {
+        lastFocusedEl = document.activeElement;
+      }
       state.drawerIata = destId;
       const flightsForAp = getMatchingFlightsForDestination(destId);
       const allFlights = FLIGHTS.filter(f => f.iata === dest.hubIata);
@@ -3514,14 +3681,240 @@
       if (btn) btn.setAttribute("aria-expanded", String(state.filtersOpen));
     }
 
-    function toggleMapPanel(force) {
-      state.mapOpen = typeof force === "boolean" ? force : !state.mapOpen;
-      document.getElementById("hero-map-card")?.classList.toggle("mobile-open", state.mapOpen);
-      const btn = document.getElementById("toggle-map-btn");
-      if (btn) {
-        btn.setAttribute("aria-expanded", String(state.mapOpen));
-        btn.classList.toggle("active", state.mapOpen);
+    let mapView = { x: 0, y: 0, w: MAP_W, h: MAP_H };
+    let suppressMapClickUntil = 0;
+    let mapHomeParent = null;
+    let mapHomeNextSibling = null;
+
+    function getDefaultMapView() {
+      const svg = document.getElementById("flight-map");
+      if (!state.mapOpen || !svg) return { x: 0, y: 0, w: MAP_W, h: MAP_H };
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return { x: 0, y: 0, w: MAP_W, h: MAP_H };
+      const aspect = rect.height / rect.width;
+      const isPortrait = aspect > 1.12;
+      const w = isPortrait ? 560 : Math.max(MAP_W, 540 / aspect);
+      const h = w * aspect;
+      const cx = isPortrait ? 450 : MAP_W / 2;
+      const cy = isPortrait ? 305 : MAP_H / 2;
+      return { x: cx - w / 2, y: cy - h / 2, w, h };
+    }
+
+    function clampMapView(view) {
+      const svg = document.getElementById("flight-map");
+      const rect = svg ? svg.getBoundingClientRect() : null;
+      const aspect = (state.mapOpen && rect && rect.width && rect.height) ? (rect.height / rect.width) : (MAP_H / MAP_W);
+      const maxW = (state.mapOpen && rect && rect.width && rect.height) ? Math.max(MAP_W, 540 / aspect) : MAP_W;
+      const w = Math.max(220, Math.min(maxW, view.w));
+      const h = w * aspect;
+      const cx = Math.max(100, Math.min(MAP_W - 100, view.x + view.w / 2));
+      const cy = Math.max(85, Math.min(MAP_H - 70, view.y + view.h / 2));
+      return { x: cx - w / 2, y: cy - h / 2, w, h };
+    }
+
+    function applyMapView() {
+      const svg = document.getElementById("flight-map");
+      if (svg) {
+        svg.setAttribute("viewBox", `${mapView.x.toFixed(1)} ${mapView.y.toFixed(1)} ${mapView.w.toFixed(1)} ${mapView.h.toFixed(1)}`);
       }
+      const hint = document.getElementById("map-hint-text");
+      if (hint) {
+        hint.textContent = state.mapOpen
+          ? "Drag to pan · Pinch or ＋/－ to zoom · Tap pin"
+          : "Tap map to enlarge · Tap pin to open";
+      }
+    }
+
+    function resetMapView() {
+      mapView = state.mapOpen ? clampMapView(getDefaultMapView()) : { x: 0, y: 0, w: MAP_W, h: MAP_H };
+      applyMapView();
+    }
+
+    function zoomMap(factor, anchorClientX, anchorClientY) {
+      if (!state.mapOpen) return;
+      const svg = document.getElementById("flight-map");
+      if (!svg) return;
+      const rect = svg.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const nextW = Math.max(220, Math.min(Math.max(MAP_W, 540 / (rect.height / rect.width)), mapView.w * factor));
+      const scaleOld = Math.min(rect.width / mapView.w, rect.height / mapView.h);
+      const oldOffX = (rect.width - mapView.w * scaleOld) / 2;
+      const oldOffY = (rect.height - mapView.h * scaleOld) / 2;
+      const ax = typeof anchorClientX === "number"
+        ? mapView.x + (anchorClientX - rect.left - oldOffX) / scaleOld
+        : mapView.x + mapView.w / 2;
+      const ay = typeof anchorClientY === "number"
+        ? mapView.y + (anchorClientY - rect.top - oldOffY) / scaleOld
+        : mapView.y + mapView.h / 2;
+      const ratio = nextW / mapView.w;
+      const nextH = nextW * (rect.height / rect.width);
+      mapView = clampMapView({
+        x: ax - (ax - mapView.x) * ratio,
+        y: ay - (ay - mapView.y) * ratio,
+        w: nextW,
+        h: nextH
+      });
+      applyMapView();
+    }
+
+    function syncMapTriggerButtons() {
+      const expanded = String(state.mapOpen);
+      const toggleBtn = document.getElementById("toggle-map-btn");
+      if (toggleBtn) {
+        toggleBtn.setAttribute("aria-expanded", expanded);
+        toggleBtn.classList.toggle("active", state.mapOpen);
+      }
+      const expandBtn = document.getElementById("expand-map-btn");
+      if (expandBtn) expandBtn.setAttribute("aria-expanded", expanded);
+    }
+
+    function openMapOverlay() {
+      const card = document.getElementById("hero-map-card");
+      if (card && card.parentElement !== document.body) {
+        mapHomeParent = card.parentElement;
+        mapHomeNextSibling = card.nextElementSibling;
+        document.body.appendChild(card);
+      }
+      state.mapOpen = true;
+      document.getElementById("map-backdrop")?.classList.add("open");
+      card?.classList.add("map-expanded");
+      document.body.style.overflow = "hidden";
+      syncMapTriggerButtons();
+      requestAnimationFrame(() => {
+        resetMapView();
+        document.getElementById("close-map-btn")?.focus({ preventScroll: true });
+      });
+    }
+
+    function closeMapOverlay(restoreFocus = false) {
+      const wasOpen = state.mapOpen;
+      state.mapOpen = false;
+      const card = document.getElementById("hero-map-card");
+      document.getElementById("map-backdrop")?.classList.remove("open");
+      card?.classList.remove("map-expanded", "is-panning");
+      if (card && mapHomeParent && card.parentElement === document.body) {
+        if (mapHomeNextSibling && mapHomeNextSibling.parentElement === mapHomeParent) {
+          mapHomeParent.insertBefore(card, mapHomeNextSibling);
+        } else {
+          mapHomeParent.appendChild(card);
+        }
+      }
+      document.body.style.overflow = "";
+      setHoveredAirport(null);
+      resetMapView();
+      syncMapTriggerButtons();
+      if (restoreFocus && wasOpen) {
+        const toggleBtn = document.getElementById("toggle-map-btn");
+        const target = (toggleBtn && toggleBtn.offsetParent !== null)
+          ? toggleBtn
+          : document.getElementById("expand-map-btn");
+        target?.focus({ preventScroll: true });
+      }
+    }
+
+    function toggleMapPanel(force) {
+      const next = typeof force === "boolean" ? force : !state.mapOpen;
+      if (next) openMapOverlay();
+      else closeMapOverlay(true);
+    }
+
+    function setupMapInteractions() {
+      const card = document.getElementById("hero-map-card");
+      const svg = document.getElementById("flight-map");
+      if (!card || !svg) return;
+
+      card.addEventListener("click", (e) => {
+        if (state.mapOpen) return;
+        if (e.target.closest(".airport-node, .train-node, button, a, input, select")) return;
+        openMapOverlay();
+      });
+
+      document.getElementById("expand-map-btn")?.addEventListener("click", openMapOverlay);
+      document.getElementById("close-map-btn")?.addEventListener("click", () => closeMapOverlay(true));
+      document.getElementById("map-backdrop")?.addEventListener("click", () => closeMapOverlay(true));
+      document.getElementById("map-zoom-in")?.addEventListener("click", () => zoomMap(0.72));
+      document.getElementById("map-zoom-out")?.addEventListener("click", () => zoomMap(1.38));
+      document.getElementById("map-zoom-reset")?.addEventListener("click", resetMapView);
+
+      svg.addEventListener("wheel", (e) => {
+        if (!state.mapOpen) return;
+        e.preventDefault();
+        zoomMap(e.deltaY < 0 ? 0.84 : 1.18, e.clientX, e.clientY);
+      }, { passive: false });
+
+      const activePointers = new Map();
+      let panOrigin = null;
+      let pinchDist = null;
+      let panMoved = false;
+
+      svg.addEventListener("pointerdown", (e) => {
+        if (!state.mapOpen) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 1) {
+          panOrigin = { x: e.clientX, y: e.clientY, vx: mapView.x, vy: mapView.y };
+          panMoved = false;
+        } else if (activePointers.size === 2) {
+          const pts = [...activePointers.values()];
+          pinchDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          panMoved = true;
+          card.classList.add("is-panning");
+        }
+      });
+
+      svg.addEventListener("pointermove", (e) => {
+        if (!state.mapOpen || !activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activePointers.size === 2) {
+          const pts = [...activePointers.values()];
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          if (pinchDist && dist > 10) {
+            const midX = (pts[0].x + pts[1].x) / 2;
+            const midY = (pts[0].y + pts[1].y) / 2;
+            zoomMap(pinchDist / dist, midX, midY);
+            pinchDist = dist;
+          }
+          suppressMapClickUntil = Date.now() + 260;
+          return;
+        }
+        if (activePointers.size === 1 && panOrigin) {
+          const dx = e.clientX - panOrigin.x;
+          const dy = e.clientY - panOrigin.y;
+          if (!panMoved && Math.hypot(dx, dy) > 7) {
+            panMoved = true;
+            card.classList.add("is-panning");
+          }
+          if (panMoved) {
+            const rect = svg.getBoundingClientRect();
+            const scale = Math.min(rect.width / mapView.w, rect.height / mapView.h);
+            if (scale > 0) {
+              mapView = clampMapView({
+                x: panOrigin.vx - dx / scale,
+                y: panOrigin.vy - dy / scale,
+                w: mapView.w,
+                h: mapView.h
+              });
+              applyMapView();
+            }
+          }
+        }
+      });
+
+      const endPointer = (e) => {
+        if (panMoved) suppressMapClickUntil = Date.now() + 260;
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchDist = null;
+        if (activePointers.size === 1) {
+          const [pt] = activePointers.values();
+          panOrigin = { x: pt.x, y: pt.y, vx: mapView.x, vy: mapView.y };
+        } else {
+          panOrigin = null;
+          panMoved = false;
+          card.classList.remove("is-panning");
+        }
+      };
+
+      svg.addEventListener("pointerup", endPointer);
+      svg.addEventListener("pointercancel", endPointer);
     }
 
     function resetAllFilters() {
@@ -3555,6 +3948,7 @@
 
       document.getElementById("toggle-filters-btn")?.addEventListener("click", () => toggleFiltersPanel());
       document.getElementById("toggle-map-btn")?.addEventListener("click", () => toggleMapPanel());
+      setupMapInteractions();
 
       document.querySelectorAll("#dock-stay-control .seg-btn").forEach(btn => {
         btn.addEventListener("click", () => setStayMode(btn.dataset.stay));
@@ -3611,10 +4005,17 @@
       document.getElementById("shortlist-modal").addEventListener("click", (e) => {
         if (e.target.id === "shortlist-modal") closeShortlistModal(true);
       });
+      window.addEventListener("resize", () => {
+        if (state.mapOpen) {
+          mapView = clampMapView(mapView);
+          applyMapView();
+        }
+      });
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           if (document.getElementById("trip-drawer").classList.contains("open")) closeTripDrawer(true);
-          if (document.getElementById("shortlist-modal").classList.contains("open")) closeShortlistModal(true);
+          else if (document.getElementById("shortlist-modal").classList.contains("open")) closeShortlistModal(true);
+          else if (state.mapOpen) closeMapOverlay(true);
         }
       });
 
